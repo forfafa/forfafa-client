@@ -1,0 +1,164 @@
+<template>
+  <div class="region-search">
+    <h2 class="title">3. 지역 설정</h2>
+
+    <input
+      type="text"
+      class="search-bar"
+      placeholder="설정 지역을 직접 검색하세요."
+    />
+
+    <button class="location-button" @click="onMapClick">
+      📍 현재 위치로 찾기
+    </button>
+
+    <h3 class="section-title">근처 동네</h3>
+    <ul class="region-list">
+      <li
+        v-for="(dong, index) in nearbyDongs"
+        :key="index"
+        @click="$emit('region-selected', dong)"
+        class="region-item"
+      >
+        {{ dong }}
+      </li>
+    </ul>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue';
+import axios from 'axios'
+/* === 1️⃣  반응형 변수(unchanged) === */
+const nearbyRegion = ref('');
+const loadingNearby = ref(false);
+const errorNearby   = ref(null);
+
+
+/* ============================================================
+   2️⃣  현재 위치를 가져오는 헬퍼
+   ============================================================ */
+const getCurrentLocation = () => {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error('Geolocation is not supported by your browser.'));
+    } else {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          resolve({ latitude, longitude });
+        },
+        (err) => reject(err),
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+  });
+};
+
+/* ============================================================
+   3️⃣  사용자 위치를 이용해 인근 동네를 검색
+   ============================================================ */
+const searchNearbyByCurrentLocation = async () => {
+  loadingNearby.value = true;
+  errorNearby.value   = null;
+
+  try {
+    const { latitude, longitude } = await getCurrentLocation();
+    //const coord = `${latitude},${longitude}`; // 문자열 형태로 변환
+
+    const region = await getNearbyNeighborhood(latitude, longitude); // 별도 인자
+    nearbyRegion.value = region || '인근 동네를 찾지 못했습니다.';
+  } catch (err) {
+    errorNearby.value = err.message || '위치를 가져오지 못했습니다.';
+  } finally {
+    loadingNearby.value = false;
+  }
+};
+
+/* ============================================================
+   4️⃣  API 호출 함수 (이전 예시와 동일, encodeURIComponent 포함)
+   ============================================================ */
+const getNearbyNeighborhood = async (latitude, longitude) => {
+
+
+
+  const base = process.env.API_BASE_URL || 'http://localhost:8080'
+  const response = await axios.post(base + '/api/map/geocode', {
+      latitude: latitude,
+      longitude: longitude, 
+      coordinate: ""
+  })
+
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  /* backend 예시 반환값
+     { "address":"서울특별시 강남구 삼성동", "lat":37.5096, "lng":127.0318 } */
+  if (!data || !data.address) {
+    throw new Error('주소 정보를 가져오지 못했습니다.');
+  }
+
+  const parts = data.address.split(' ');
+  const neighborhood = parts.slice(-2).join(' ');
+  return neighborhood;
+};
+
+
+
+/* ============================================================
+   5️⃣  컴포넌트가 마운트될 때 바로 현재 위치 기반 검색
+   ============================================================ */
+onMounted(() => {
+  // 페이지가 로드되면 바로 호출 (원하면 버튼을 두고 싶다면 아래 `searchNearbyByCurrentLocation`
+  // 을 버튼 클릭 핸들러로 연결하세요.)
+  searchNearbyByCurrentLocation();
+});
+
+</script>
+
+<style scoped>
+.region-search {
+  max-width: 600px;
+  margin: auto;
+  padding: 1rem;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+.location-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.section-title {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+.region-list {
+  list-style: none;
+  padding: 0;
+}
+.region-item {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+.region-item:hover {
+  background-color: #fff3e0;
+}
+</style>
