@@ -1,32 +1,34 @@
 <template>
   <div class="loca_wrapwui">
+    <input type="hidden" name="code" :value="code" />
+    <input type="hidden" name="state" :value="state" />
     <div class="areaWrap">
       <form @submit.prevent="handleLogin">
         <div class="loca_boxfxp flexType2 inputType80vw" >
           <i class="fa-solid fa-angle-left"></i>
           <input type="search" placeholder="Search by neighborhood" class="">
-
         </div>
         <div class="loca_boxe4z inputType80vw flexType1" type="button">
-          <i class="fa-solid fa-location-crosshairs"></i>
           <button type="button" class="">
-            근처 동네로 찾기
+            <i class="fa-solid fa-location-crosshairs mr10"></i>근처 동네로 찾기
           </button>
         </div>
         <div class="loca_boxli6 flexCol">
           <p class="msg">근처 동네</p>
-          <a href="#" class="locaList">경기도 고양시 일산동구 백석동</a>
-          <a href="#" class="locaList">경기도 고양시 일산동구 백석동</a>
-          <a href="#" class="locaList">경기도 고양시 일산동구 백석동</a>
-          <a href="#" class="locaList">경기도 고양시 일산동구 백석동</a>
-          <a href="#" class="locaList">경기도 고양시 일산동구 백석동</a>
+          <a href="#" class="locaList" @click.prevent="openModal">경기도 고양시 일산동구 백석동</a>
+          <a href="#" class="locaList" @click.prevent="openModal">경기도 고양시 일산동구 백석동</a>
+          <a href="#" class="locaList" @click.prevent="openModal">경기도 고양시 일산동구 백석동</a>
+          <a href="#" class="locaList" @click.prevent="openModal">경기도 고양시 일산동구 백석동</a>
+          <a href="#" class="locaList" @click.prevent="openModal">경기도 고양시 일산동구 백석동</a>
 
-          <a href="#" class="locaList">경기도 고양시 일산동구 백석동</a>
-          <a href="#" class="locaList">경기도 고양시 일산동구 백석동</a>
-          <a href="#" class="locaList">경기도 고양시 일산동구 백석동</a>
-          <a href="#" class="locaList">경기도 고양시 일산동구 백석동</a>
-          <a href="#" class="locaList">경기도 고양시 일산동구 백석동</a>
+          <a href="#" class="locaList" @click.prevent="openModal">경기도 고양시 일산동구 백석동</a>
+          <a href="#" class="locaList" @click.prevent="openModal">경기도 고양시 일산동구 백석동</a>
+          <a href="#" class="locaList" @click.prevent="openModal">경기도 고양시 일산동구 백석동</a>
+          <a href="#" class="locaList" @click.prevent="openModal">경기도 고양시 일산동구 백석동</a>
+          <a href="#" class="locaList" @click.prevent="openModal">경기도 고양시 일산동구 백석동</a>
 
+<!--          <PhoneVerificationModal v-if="showModal" @close="closeModal" />-->
+          <safetyMsg v-if="showModal" @close="closeModal" />
         </div>
       </form>
     </div>
@@ -35,15 +37,38 @@
 
 
 <script>
+import safetyMsg from '@/components/SafetyMsgComponent.vue'
+
 export default {
+  components: { safetyMsg },
   data() {
     return {
-      username: '',
+      code: '',
+      state: '',
       password: '',
       error: '',
+      showModal: false
+    }
+  },
+  created() {
+    // this.$route.query를 통해 URL 쿼리 파라미터 접근 가능
+    this.code = this.$route.query.code;
+    this.state = this.$route.query.state;
+
+    // 여기서 받은 code로 서버에 토큰 요청 등 추가 작업 가능
+    if (this.code) {
+      // 예: API 호출하여 토큰 교환 등 처리
+      console.log('인증 코드:', this.code);
     }
   },
   methods: {
+    openModal() {
+      this.showModal = true
+      this.$router.push({ name: 'safetyMsg' });
+    },
+    closeModal() {
+      this.showModal = false
+    },
     async handleLogin() {
       this.error = ''
       try {
@@ -73,12 +98,13 @@ export default {
 <style scoped>
 
 .loca_wrapwui {
-  min-width:90vw;
-  padding: 10px 10px 0 10px;
+  border:1px solid pink;
+  //min-width:90%;
+  //padding: 10px 10px 0 10px;
 }
 
 .loca_boxfxp {
-  min-width:90vw;
+  //min-width:90vw;
   border:none;
   border-radius: 5px;
   background-color: #ececec41;
@@ -97,21 +123,31 @@ export default {
 
 .loca_boxe4z {
   margin: 10px 0;
-  background-image: var(--gradient1);
   border:none;
   border-radius: 10px;
-  min-width:90vw;
+  width: 100%;
+  //min-width:90vw;
+  position: relative;
 
 }
 
 .loca_boxe4z i {
   color:#fff;
-  padding: 0 20px;
+  //padding: 0 20px;
+  //position: absolute;
+  //top:50%;
+  //transform: translateY(-50%);
+  //left:25%;
 }
 
 .loca_boxe4z button {
   border:none;
-  background-color: transparent;
+  background-image: var(--gradient1);
+  //margin: 0 10px;
+  border-radius: 10px;
+  width: 100%;
+  height: 38px;
+  //max-width: 80vw;
   color:#fff;
 }
 
@@ -126,6 +162,7 @@ export default {
   min-width: 90vw;
   min-height: 50px;
   height: 50px;
+  line-height: 50px;
 
 }
 

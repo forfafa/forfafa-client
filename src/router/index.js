@@ -2,11 +2,13 @@ import { createRouter, createWebHistory } from 'vue-router'
 import LoginView from '@/views/LoginView.vue';
 import MainView from '@/views/MainView.vue';
 import LocaListView from '@/views/LocaListView.vue';
+import SafetyMsgComponent from '@/components/SafetyMsgComponent.vue';
+import smsVerify from '@/components/PhoneVerificationComponent.vue';
 
 const routes = [
     {
         path: '/',
-        redirect: '/Main'  // 기본 접속 시 로그인 페이지로 리다이렉트
+        redirect: '/main'  // 기본 접속 시 로그인 페이지로 리다이렉트
     },
     {
         path: '/login',
@@ -19,9 +21,19 @@ const routes = [
         component: MainView,
     },
     {
-        path: '/LocaList',
+        path: '/locaList',
         name: 'LocaList',
         component: LocaListView,
+    },
+    {
+        path: '/safetyMsg',
+        name: 'safetyMsg',
+        component: SafetyMsgComponent,
+    },
+    {
+        path: '/smsVerify',
+        name: 'smsVerify',
+        component: smsVerify,
     }
 ]
 
@@ -39,5 +51,7 @@ router.beforeEach((to, from, next) => {
         next()
     }
 })
+
+
 
 export default router

@@ -1,41 +1,67 @@
 <template>
   <div class="MainPage flexType1">
     <div class="logoBox">
-      <img src="@/assets/src/forfafa_transparent.png" alt="" class="logoImg">
+      <img src="@/assets/src/logo_transparent.png" alt="" class="logoImg">
     </div>
-    <form @submit.prevent="handleLogin">
-      <div class="btnBox">
-        <div class="btnCon btnBox1 flexType1 btnType260" type="button">
-          <div class="brandLogoBox">
-            <img src="@/assets/src/logo_google.png" alt="img" class="brandLogoImg"> 
+    <div class="areaWrap">
+      <form @submit.prevent="handleLogin">
+        <div class="idBox">
+          <label for="idInput" class="idInputLabel flexType2 " >
+            <i class="fa-regular fa-user left"></i>
+            <input type="search" name="idInput" id="" placeholder="전화번호 입력" class="idInput">
+            <i class="fa-solid fa-xmark xmark"></i>
+          </label>
+          <label for="pwInput" class="pwInputLabel flexType2" >
+            <i class="fa-solid fa-lock left"></i>
+            <input type="password" name="pwInput" id=""
+                   v-model="password"
+                   placeholder="비밀번호" class="pwInput">
+
+            <i class="fa-regular fa-eye-slash closedEye"></i>
+            <!--            <i class="fa-solid fa-eye openedEye"></i>-->
+            <i class="fa-solid fa-xmark xmark"></i>
+          </label>
+        </div>
+        <div class="forgotPw">
+          <div class="flexType3">
+            <a href="#" class="msg" >비밀번호를 잊으셨나요?</a>
+            <a href="#" class="msg joinUs" @click="authLocation">회원가입</a>
           </div>
-          <p class="guideMsg">구글로 로그인하기</p>
+          <button type="button" class="btnType260">
+            <p class="goLogin">로그인</p>
+          </button>
         </div>
-        <div class="btnCon btnBox2 flexType1 btnType260">  
-          <div class="brandLogoBox">
-            <img src="@/assets/src/logo_kakao.png" alt="img" class="brandLogoImg"> 
-          </div> 
-          <p class="guideMsg">카카오로 로그인하기</p>
+        <div class=" btnCon">
+          <div class="btnBox btnBox1 flexType1 btnType260 brand_google" type="button">
+            <div class="brandLogoBox ">
+              <img src="@/assets/src/logo_google.png" alt="img" class="brandLogoImg logo_google">
+            </div>
+            <p class="guideMsg">구글로 로그인하기</p>
+          </div>
+          <div class="btnBox btnBox2 flexType1 btnType260 brand_kakao">
+            <div class="brandLogoBox ">
+              <img src="@/assets/src/logo_kakao.png" alt="img" class="brandLogoImg">
+            </div>
+            <p class="guideMsg">카카오로 로그인하기</p>
+          </div>
+          <div class="btnBox btnBox3 flexType1 btnType260 brand_naver">
+            <div class="brandLogoBox ">
+              <img src="@/assets/src/logo_naver_transparent.png" alt="img" class="brandLogoImg">
+            </div>
+            <p class="guideMsg">네이버로 로그인하기</p>
+          </div>
         </div>
-        <div class="btnCon btnBox3 flexType1 btnType260"> 
-          <div class="brandLogoBox">
-            <img src="@/assets/src/logo_naver.png" alt="img" class="brandLogoImg"> 
-          </div> 
-          <p class="guideMsg">네이버로 로그인하기</p>
+        <div class="copyrights">
+          <p class="msg msg1">계속 진행하시면 포파파의
+            <a href="#" class="msg terms">서비스 이용약관</a> 및<br>
+            <a href="#" class="msg terms">개인정보 보호정책</a>에 <br>동의하는 것으로 반영됩니다.
+          </p>
+
+          <p class="msg msg2"></p>
+          <p class="msg copyMsg">Copyright Ⓒforfafa. All rights reserved.</p>
         </div>
-      </div> 
-      <!-- <div class="btnBox flexCol">
-       
-        <button type="button" class="btnType260">hello</button>
-        <button type="button" class="btnType260">hello</button>
-        <button type="button" class="btnType260">hello</button>
-        <button type="button" class="btnType260">hello</button>
-      </div> -->
-<!--      <input class="inputType160" v-model="username" type="text" placeholder="Username2dd2" required />-->
-<!--      <input class="inputType160" v-model="password" type="password" placeholder="Password" required />-->
-<!--      <button type="submit">Login</button>-->
-<!--      <p v-if="error" class="error">{{ error }}</p>-->
-    </form>
+      </form>
+    </div>
   </div>
 </template>
 
@@ -50,6 +76,32 @@ export default {
     }
   },
   methods: {
+    authLocation() {
+      if (confirm('위치 정보 사용 동의가 필요합니다. 동의하시겠습니까?')) {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+              (position) => {
+                console.log('위치:', position.coords.latitude, position.coords.longitude);
+                // 위치 정보 가져온 후 LocaListView로 이동
+                this.$router.push({name: 'LocaList'});
+              },
+              (error) => {
+                console.error(error);  // 오류 출력 추가
+                alert('위치 정보를 가져오지 못했습니다.');
+                this.$router.push({name: 'LocaList'});
+              }
+          );
+        } else {
+          alert('위치 정보 로드에 실패했습니다.');
+          this.$router.push({name: 'LocaList'});
+        }
+      } else {
+        alert('위치 정보 동의가 필요합니다.');
+      }
+    },
+    goLocaList() {
+      this.$router.push({name: 'LocaList'});
+    },
     async handleLogin() {
       this.error = ''
       try {
@@ -79,21 +131,21 @@ export default {
 <style scoped>
 
 .MainPage {
-  width:100vw;
-  height:100vh;
-  background-image:var(--main-gradient);
-  position:relative;
+  width: 100vw;
+  min-height: 160vh;
+  height: auto;
+  background-image: var(--gradient1);
+  position: relative;
 }
 
 .MainPage .logoBox {
+  border:none;
   position:absolute;
-  top:20vh;
+  top:16vh;
   left:50%;
-  transform:translateX(-50%); 
-  width:120px;
-  height:120px;
-  min-width:120px;
-  min-height:120px;
+  transform:translateX(-50%);
+  width:100px;
+  height:100px;
   padding:2px;
   overflow:hidden;
 }
@@ -105,25 +157,189 @@ export default {
 
 }
 
+.areaWrap {
+  position: absolute;
+  top: 40vh;
+}
 
-.btnBox .brandLogoBox  { 
-  width: 36px;
-  height: 36px;
-  padding: 2px;
+
+.forgotPw .msg {
+  font-size: 14px;
+  color: #fff;
+  margin-left: 10px;
+  text-decoration: underline;
+}
+
+
+.forgotPw .btnType260 {
+  margin: 20px 0;
+
+}
+
+.forgotPw .btnType260 .goLogin {
+  background-image: linear-gradient(
+      to bottom right,
+      #FF6B00 10%,
+      #EE3320 70%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.btnCon .btnBox {
+  margin-bottom: 10px;
+  position: relative;
+}
+
+
+.btnCon .brand_google {
+  border: 1px solid #ccc;
+}
+
+
+.btnCon .brand_kakao {
+  background-color: #FAE100;
+}
+
+.btnCon .brand_naver {
+  //background-color: #03E965;
+  background-image: var(--gradient2);
+
+}
+
+
+.btnBox .brandLogoBox {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   overflow: hidden;
   margin-right: 20px;
+  position: absolute;
+  left: 20px;
+}
+
+.btnBox .brandLogoBox .brandLogoImg {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+.brand_kakao img,
+.brand_naver img {
+  min-width: 44px;
+  min-height: 44px;
+  object-fit: cover;
 
 }
 
-.btnBox .brandLogoBox .brandLogoImg{  
-  width: 100%;
-  height: 100%;
-  object-fit: cover; 
-}
 
 .MainPage .btnBox .btnType260 {
   margin-bottom: 10px;
 }
+
+.idBox {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #fff;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.idBox .idInputLabel,
+.idBox .pwInputLabel {
+  border-bottom: 1px solid #ccc;
+  /* border:1px solid red; */
+  /* width: 70vw; */
+  height: 60px;
+  overflow: hidden;
+  position: relative;
+}
+
+.idInputLabel .left,
+.pwInputLabel .left {
+  margin-top: -2px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 20px;
+  color: #6c6c6c;
+}
+
+.idInputLabel .xmark,
+.pwInputLabel .xmark {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 20px;
+  color: #6c6c6c;
+  font-size: 18px;
+
+}
+
+.pwInputLabel .closedEye,
+.pwInputLabel .openedEye {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 46px;
+  color: #6c6c6c;
+  font-size: 18px;
+
+
+}
+
+.idBox .idInputLabel .idInput,
+.idBox .pwInputLabel .pwInput {
+  margin-top: 2px;
+  height: 50px;
+  line-height: 50px;
+  border: none;
+  background-color: transparent;
+  padding-left: 50px;
+
+}
+
+.showPw {
+  text-decoration: underline;
+  width: 120px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.copyrights {
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+.copyrights .msg {
+  color: #fff;
+  font-size: 12px;
+}
+
+.copyrights .msg1 {
+  margin-top: 40px;
+}
+
+.copyrights .terms {
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.copyrights .copyMsg {
+  padding: 20px 0;
+
+}
+
 
 .error {
   color: red;
