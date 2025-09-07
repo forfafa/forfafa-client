@@ -96,7 +96,7 @@ export default {
       window.location.href = kakaoAuthUrl;
     },
     loginViaGoogle() {
-      const clientId = '276844053166-bkoulbcns7crkuifi3afog2bi2dgic4n.apps.googleusercontent.com';
+      const clientId = '754312536906-lopk7p8667qp0685m2vnqao43h1343nv.apps.googleusercontent.com';
       const redirectUri = encodeURIComponent('http://localhost:8080/localList');
       const scope = encodeURIComponent('openid profile email');
       const state = Math.random().toString(36).substring(2, 15);

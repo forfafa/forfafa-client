@@ -301,6 +301,8 @@ i, button {
   font-size:16px;
 }
 
+
+
 .inputType260 {
   text-align:center;
   border:1px solid #ccc;

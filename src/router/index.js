@@ -1,7 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
+
+// views
 import LoginView from '@/views/LoginView.vue';
 import MainView from '@/views/MainView.vue';
 import LocaListView from '@/views/LocaListView.vue';
+import welcome from '@/views/WelcomeView.vue';
+
+// components
 import SafetyMsgComponent from '@/components/SafetyMsgComponent.vue';
 import smsVerify from '@/components/PhoneVerificationComponent.vue';
 
@@ -21,19 +26,29 @@ const routes = [
         component: MainView,
     },
     {
-        path: '/locaList',
+        path: '/login/locaList',
         name: 'LocaList',
         component: LocaListView,
     },
     {
-        path: '/safetyMsg',
+        path: '/login/safetyMsg',
         name: 'safetyMsg',
         component: SafetyMsgComponent,
     },
     {
-        path: '/smsVerify',
+        path: '/login/smsVerify',
         name: 'smsVerify',
         component: smsVerify,
+    },
+    {
+        path: '/login/addKid',
+        name: 'addKid',
+        component: smsVerify,
+    },
+    {
+        path: '/login/welcome',
+        name: 'welcome',
+        component: welcome,
     }
 ]
 
