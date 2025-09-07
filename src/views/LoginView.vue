@@ -27,7 +27,7 @@
             <a href="#" class="msg" >비밀번호를 잊으셨나요?</a>
             <a href="#" class="msg joinUs" @click="authLocation">회원가입</a>
           </div>
-          <button type="button" class="btnType260">
+          <button type="button" class="btnType260" @click="loginViaPass">
             <p class="goLogin">로그인</p>
           </button>
         </div>
@@ -75,7 +75,7 @@ export default {
       error: '',
     }
   },
-  methods: { 
+  methods: {
 
     loginViaNaver() {
       const clientId = 'y6gZ9OFeRQgxoe23U4fn';
@@ -113,6 +113,22 @@ export default {
           `prompt=consent`;
 
       window.location.href = googleAuthUrl;
+    },
+    loginViaPass() {
+      const clientId = 'a3ca3094-bfdf-4697-b27f-b39ecaa208f3'; // SKT PASS 개발자센터에서 발급받은 클라이언트ID
+      const redirectUri = encodeURIComponent('http://localhost:8080/localList'); // 인증 완료 후 리다이렉트 URI
+      const state = Math.random().toString(36).substring(2, 15); // CSRF 방지용 임의 문자열
+      sessionStorage.setItem('pass_oauth_state', state); // 상태 저장
+
+      const passAuthUrl =
+          `https://pass.sktelecom.com/oauth/authorize?` +
+          `response_type=code&` +
+          `client_id=${clientId}&` +
+          `redirect_uri=${redirectUri}&` +
+          `state=${state}`;
+
+      // SKT PASS 인증 페이지로 이동
+      window.location.href = passAuthUrl;
     },
     authLocation() {
       if (confirm('위치 정보 사용 동의가 필요합니다. 동의하시겠습니까?')) {
