@@ -30,4 +30,14 @@ const router = createRouter({
   routes
 });
 
+// 인증 라우터 가드 예시
+router.beforeEach((to, from, next) => {
+    const isAuthenticated = !!localStorage.getItem('SESSION_KEY')  // 토큰 존재하면 인증된 상태
+    if (to.meta.requiresAuth && !isAuthenticated) {
+        next('/')
+    } else {
+        next()
+    }
+})
+
 export default router;

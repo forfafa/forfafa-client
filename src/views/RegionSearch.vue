@@ -1,28 +1,36 @@
 <template>
-  <div class="region-search">
-    <h2 class="title">3. 지역 설정</h2>
+  <div class="loca_wrapwui">
+     <h2 class="title">3. 위치 설정?</h2>
+    <input type="hidden" name="code" :value="code" />
+    <input type="hidden" name="state" :value="state" />
+    <div class="areaWrap">
+      <form @submit.prevent="handleLogin">
+        <div class="loca_boxfxp flexType2 inputType80vw" >
+          <i class="fa-solid fa-angle-left"></i>
+          <input type="search" placeholder="Search by neighborhood" class="">
+        </div>
+        <div class="loca_boxe4z inputType80vw flexType1" type="button">
+          <button type="button" class="" @click="onMapClick">
+            <i class="fa-solid fa-location-crosshairs mr10"></i>현재 동네로 찾기
+          </button>
+        </div>
 
-    <input
-      type="text"
-      class="search-bar"
-      placeholder="설정 지역을 직접 검색하세요."
-    />
-
-    <button class="location-button" @click="onMapClick">
-      📍 현재 위치로 찾기
-    </button>
-
-    <h3 class="section-title">근처 동네</h3>
-    <ul class="region-list">
-      <li
-        v-for="(dong, index) in nearbyDongs"
-        :key="index"
-        @click="$emit('region-selected', dong)"
-        class="region-item"
-      >
-        {{ dong }}
-      </li>
-    </ul>
+      
+        <div class="loca_boxli6 flexCol">
+          <h3 class="section-title">근처 동네</h3>
+          <ul class="region-list">
+            <li
+              v-for="(dong, index) in nearbyDongs"
+              :key="index"
+              @click="$emit('region-selected', dong)"
+              class="region-item"
+            >
+              {{ dong }}
+            </li>
+          </ul>
+        </div>
+      </form>
+    </div>
   </div>
 </template>
 
@@ -88,6 +96,8 @@ const getNearbyNeighborhood = async (latitude, longitude) => {
       longitude: longitude, 
       coordinate: ""
   })
+
+  console.log("api/map/geocode", response) 
 
 
   if (!response.ok) {
@@ -161,4 +171,69 @@ onMounted(() => {
 .region-item:hover {
   background-color: #fff3e0;
 }
+.loca_wrapwui {
+  border:1px solid pink;
+}
+.loca_boxfxp {
+  //min-width:90vw;
+  border:none;
+  border-radius: 5px;
+  background-color: #ececec41;
+}
+
+.loca_boxfxp i {
+  padding: 0 20px;
+  color:#5c5c5c;
+}
+
+.loca_boxfxp input {
+  min-width:90vw;
+  border:none;
+  background-color: transparent;
+}
+
+.loca_boxe4z {
+  margin: 10px 0;
+  border:none;
+  border-radius: 10px;
+  width: 100%;
+  //min-width:90vw;
+  position: relative;
+
+}
+
+.loca_boxe4z i {
+  color:#fff;
+  //padding: 0 20px;
+  //position: absolute;
+  //top:50%;
+  //transform: translateY(-50%);
+  //left:25%;
+}
+
+.loca_boxe4z button {
+  border:none;
+  background-image: var(--gradient1);
+  border-radius: 10px;
+  width: 100%;
+  height: 38px;
+  //max-width: 80vw;
+  color:#fff;
+}
+
+.loca_boxli6 .msg {
+  font-weight: bold;
+  font-size: 14px;
+  padding-top: 10px;
+  padding-bottom: 20px;
+}
+
+.loca_boxli6 .locaList {
+  min-width: 90vw;
+  min-height: 50px;
+  height: 50px;
+  line-height: 50px;
+
+}
+
 </style>
