@@ -282,7 +282,7 @@ const handleNaCancel = () => {
 }
 
 .btnCon .brand_naver {
-  //background-color: #03E965;
+  /* background-color: #03E965; */
   background-image: var(--gradient2);
 
 }

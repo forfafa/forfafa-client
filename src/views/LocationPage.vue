@@ -4,7 +4,7 @@
 
     <!-- 현재 지역 표시 -->
     <div class="region-box">
-      <span class="region-name">경기도 고양시 일산동구 백석 1동</span>
+      <span class="region-name">{{ regionName }}</span>
       <button class="reset-button" @click="resetRegion">지역 재설정</button>
     </div>
 
@@ -35,8 +35,17 @@
 <script setup>
 /* global naver */
 
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed, defineProps, defineEmits } from 'vue'
 import { useRouter } from 'vue-router'
+
+const props = defineProps({
+  region: {
+    type: Object,
+    default: null
+  }
+})
+
+const emit = defineEmits(['reset-region'])
 
 const router = useRouter()
 const radius = ref(5)
@@ -45,13 +54,24 @@ let map = null
 let marker = null
 let circle = null
 
+const regionName = computed(() => {
+  return props.region ? props.region.name : '지역을 선택해주세요.';
+});
+
 
 onMounted(() => {
-  const center = new naver.maps.LatLng(37.3595704, 127.105399) 
+  let center;
+  if (props.region && props.region.coords) {
+    // x: longitude, y: latitude
+    center = new naver.maps.LatLng(props.region.coords.y, props.region.coords.x);
+  } else {
+    // 기본 위치 (네이버 그린팩토리)
+    center = new naver.maps.LatLng(37.3595704, 127.105399);
+  }
 
-  var map = new naver.maps.Map('map', {
-    center: new naver.maps.LatLng(37.3595704, 127.105399),
-    zoom: 10,
+  map = new naver.maps.Map('map', {
+    center: center,
+    zoom: 15,
     mapTypeId: naver.maps.MapTypeId.NORMAL
   })
 
@@ -83,7 +103,7 @@ function updateCircle() {
 }
 
 function resetRegion() {
-  alert('지역을 재설정합니다.')
+  emit('reset-region');
 }
 
 function completeRegion() {

@@ -1,16 +1,12 @@
 <template>
   <div class="loca_wrapwui">
-     <h2 class="title">3. 위치 설정?</h2>
+     <h2 class="title">3. 지역 설정</h2>
     <input type="hidden" name="code" :value="code" />
     <input type="hidden" name="state" :value="state" />
     <div class="areaWrap">
       <form @submit.prevent="handleLogin">
-        <div class="loca_boxfxp flexType2 inputType80vw" >
-          <i class="fa-solid fa-angle-left"></i>
-          <input type="search" placeholder="Search by neighborhood" class="">
-        </div>
         <div class="loca_boxe4z inputType80vw flexType1" type="button">
-          <button type="button" class="" @click="onMapClick">
+          <button type="button" class="" @click="searchNearbyByCurrentLocation">
             <i class="fa-solid fa-location-crosshairs mr10"></i>현재 동네로 찾기
           </button>
         </div>
@@ -20,12 +16,12 @@
           <h3 class="section-title">근처 동네</h3>
           <ul class="region-list">
             <li
-              v-for="(dong, index) in nearbyDongs"
+              v-for="(region, index) in nearbyRegions"
               :key="index"
-              @click="$emit('region-selected', dong)"
+              @click="$emit('region-selected', region)"
               class="region-item"
             >
-              {{ dong }}
+              {{ region.name }}
             </li>
           </ul>
         </div>
@@ -38,12 +34,12 @@
 import { ref, onMounted } from 'vue';
 import axios from 'axios'
 /* === 1️⃣  반응형 변수(unchanged) === */
-const nearbyRegion = ref('');
+const nearbyRegions = ref([]);
 const loadingNearby = ref(false);
 const errorNearby   = ref(null);
 
 
-/* ============================================================
+/* ============================================================+
    2️⃣  현재 위치를 가져오는 헬퍼
    ============================================================ */
 const getCurrentLocation = () => {
@@ -73,11 +69,11 @@ const searchNearbyByCurrentLocation = async () => {
   try {
     const { latitude, longitude } = await getCurrentLocation();
     //const coord = `${latitude},${longitude}`; // 문자열 형태로 변환
-
-    const region = await getNearbyNeighborhood(latitude, longitude); // 별도 인자
-    nearbyRegion.value = region || '인근 동네를 찾지 못했습니다.';
+    const regions = await getNearbyNeighborhood(latitude, longitude); // 별도 인자
+    nearbyRegions.value = regions;
   } catch (err) {
     errorNearby.value = err.message || '위치를 가져오지 못했습니다.';
+    nearbyRegions.value = []; // 에러 발생 시 목록을 비웁니다.
   } finally {
     loadingNearby.value = false;
   }
@@ -87,34 +83,33 @@ const searchNearbyByCurrentLocation = async () => {
    4️⃣  API 호출 함수 (이전 예시와 동일, encodeURIComponent 포함)
    ============================================================ */
 const getNearbyNeighborhood = async (latitude, longitude) => {
-
-
-
   const base = process.env.API_BASE_URL || 'http://localhost:8080'
   const response = await axios.post(base + '/api/map/geocode', {
       latitude: latitude,
       longitude: longitude, 
       coordinate: ""
   })
-
   console.log("api/map/geocode", response) 
 
+  const results = response.data.results;
+  console.log("api/map/geocode data", results);
 
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status}`);
-  }
-
-  const data = await response.json();
-
-  /* backend 예시 반환값
-     { "address":"서울특별시 강남구 삼성동", "lat":37.5096, "lng":127.0318 } */
-  if (!data || !data.address) {
+  if (!results || results.length === 0) {
     throw new Error('주소 정보를 가져오지 못했습니다.');
   }
 
-  const parts = data.address.split(' ');
-  const neighborhood = parts.slice(-2).join(' ');
-  return neighborhood;
+  // API 결과에서 지역 목록을 추출하여 반환합니다.
+  return results.map(item => {
+    const region = item.region;
+    const area1 = region.area1.name;
+    const area2 = region.area2.name;
+    const area3 = region.area3.name;
+    const coords = region.area3.coords.center;
+    return {
+      name: `${area1} ${area2} ${area3}`.trim(),
+      coords: { x: coords.x, y: coords.y }
+    };
+  });
 };
 
 
@@ -175,7 +170,7 @@ onMounted(() => {
   border:1px solid pink;
 }
 .loca_boxfxp {
-  //min-width:90vw;
+  /* min-width:90vw; */
   border:none;
   border-radius: 5px;
   background-color: #ececec41;
@@ -197,18 +192,18 @@ onMounted(() => {
   border:none;
   border-radius: 10px;
   width: 100%;
-  //min-width:90vw;
+  /* min-width:90vw;  */
   position: relative;
 
 }
 
 .loca_boxe4z i {
   color:#fff;
-  //padding: 0 20px;
-  //position: absolute;
-  //top:50%;
-  //transform: translateY(-50%);
-  //left:25%;
+  /* padding: 0 20px;
+  position: absolute;
+  top:50%;
+  transform: translateY(-50%);
+  left:25%; */
 }
 
 .loca_boxe4z button {
@@ -217,7 +212,7 @@ onMounted(() => {
   border-radius: 10px;
   width: 100%;
   height: 38px;
-  //max-width: 80vw;
+  /* max-width: 80vw; */
   color:#fff;
 }
 
