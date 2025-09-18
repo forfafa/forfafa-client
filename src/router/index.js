@@ -12,6 +12,11 @@ import CommunityPage from '@/views/CommunityPage.vue';
 import MyPage from '@/views/MyPage.vue';
 import HomePage from '@/views/Home.vue';
 
+// --map 관련
+import mapLandingView from '@/views/mapLandingView.vue';
+import MapPlaceListView from '@/views/mapPlaceListView.vue';
+import mapPlaceDetailView from '@/views/mapPlaceDetailView.vue';
+
 const routes = [
   { path: '/', component: LoginPage },
   { path: '/home', component: HomePage },
@@ -22,7 +27,10 @@ const routes = [
   { path: '/infoChild', component: InfoChildPage },
   { path: '/registMember', component: RegistMemberPage },
   { path: '/community', component: CommunityPage },
-  { path: '/mypage', component: MyPage }
+  { path: '/mypage', component: MyPage },
+  { path: '/map/landing', name: 'mapLanding', component: mapLandingView },
+  { path: '/map/placeList', name: 'mapPlaceList', component: MapPlaceListView },
+  { path: '/map/placeDetail', name: 'mapPlaceDetail', component: mapPlaceDetailView },
 ];
 
 const router = createRouter({

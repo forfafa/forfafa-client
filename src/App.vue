@@ -34,8 +34,25 @@ a {
 i, button {
   cursor:pointer;
 }
+
+.must{
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  background-color:red;
+}
+.notmust{
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  background-color:#ececec;
+}
+
+
 :root {
   --color1: #FF6B00;
+  --color1-1: #FF6B0020;
+  --color1-2: #FF6B0060;
   --color2: #19CD1F;
   --color3: #43B747;
   --color4: #42b983;

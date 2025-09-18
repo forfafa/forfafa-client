@@ -8,7 +8,7 @@
 </template>
 
 <script>
-import SiteFooter from '@/components/Footer.vue';
+import SiteFooter from '@/components/NavComponent.vue';
 
 export default {
   name: 'HomePage',
