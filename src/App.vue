@@ -43,9 +43,26 @@ i, button {
 
 }
 
+.must{
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  background-color:red;
+}
+
+
+.notmust{
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  background-color:#ececec;
+}
+
 
 :root {
   --color1: #FF6B00;
+  --color1-1: #FF6B0020;
+  --color1-2: #FF6B0060;
   --color2: #19CD1F;
   --color3: #43B747;
   --color4: #42b983;
@@ -191,6 +208,12 @@ i, button {
   align-items: flex-start;
 }
 
+.flexType4-1 {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
 .flexType5-1 {
   display: flex;
   justify-content: flex-end;
@@ -241,6 +264,10 @@ i, button {
   margin-right: 10px;
 }
 
+.mr20 {
+  margin-right: 20px;
+}
+
 .mb10 {
   margin-bottom: 10px;
 }
@@ -263,6 +290,7 @@ i, button {
   color:#303030;
 
 }
+
 .btnType2 {
   border: 1px solid var(--color1);
   background-image: var(--main-gradient);
@@ -277,6 +305,66 @@ i, button {
   text-align: center;
 
 }
+
+
+.btnType3 {
+  border: 1px solid #ccc;
+  background-color: #fff;
+  border-radius: 5px;
+  width: auto;
+  height: 22px;
+  line-height: 22px;
+  padding: 0px 5px;
+  font-size: 16px;
+  text-align: center;
+  color:#303030;
+
+}
+
+.btnType3-1 {
+  border: 1px solid #ececec;
+  background-color: #ececec;
+  border-radius: 5px;
+  width: auto;
+  height: 22px;
+  line-height: 22px;
+  padding: 0px 5px;
+  font-size: 14px;
+  text-align: center;
+  color:#303030;
+
+}
+
+
+.btnType3-2 {
+  border: 1px solid #ececec;
+  background-color: #ececec;
+  border-radius: 5px;
+  width: auto;
+  height: 32px;
+  line-height: 32px;
+  padding: 0px 10px;
+  font-size: 14px;
+  text-align: center;
+  color:#303030;
+
+}
+
+
+.btnType4 {
+  border: 1px solid var(--color1);
+  background-image: var(--main-gradient);
+  color:#000;
+  border-radius: 5px;
+  width: auto;
+  height: 22px;
+  line-height: 22px;
+  padding: 0px 5px;
+  font-size: 14px;
+  text-align: center;
+
+}
+
 
 .btnTypeMain {
   border: none;

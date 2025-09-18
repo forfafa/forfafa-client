@@ -202,9 +202,9 @@ export default {
 }
 
 .welcome_boxli6 .btnTypeMain {
-
-  position: fixed;
-  bottom:20vh;
+  margin-top: 40px;
+  //position: fixed;
+  //bottom:20vh;
 }
 
 

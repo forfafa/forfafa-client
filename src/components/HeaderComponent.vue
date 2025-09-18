@@ -38,7 +38,7 @@ export default {
 }
 
 .headerBox .logoImg {
-  margin-right: 20px;
+  margin-right: 10px;
   //width: 16vw;
   min-width:100px;
   width: 100px;
@@ -98,10 +98,10 @@ export default {
 
 .notiBox .new {
   box-sizing: content-box;
-  border:4px solid #fff;
+  border:2px solid #fff;
   position: absolute;
-  top:-4px;
-  right: -4px;
+  top:-2px;
+  right: -2px;
   background-color: red;
   width: 8px;
   height: 8px;
