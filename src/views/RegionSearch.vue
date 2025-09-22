@@ -1,20 +1,26 @@
 <template>
   <div class="loca_wrapwui">
-     <h2 class="title">3. 지역 설정</h2>
     <input type="hidden" name="code" :value="code" />
     <input type="hidden" name="state" :value="state" />
     <div class="areaWrap">
       <form @submit.prevent="handleLogin">
+        <div class="loca_boxfxp flexType2 inputType80vw" >
+          <i class="fa-solid fa-angle-left"></i>
+          <input type="search" placeholder="Search by neighborhood" class="">
+        </div>
+
         <div class="loca_boxe4z inputType80vw flexType1" type="button">
-          <button type="button" class="" @click="searchNearbyByCurrentLocation">
-            <i class="fa-solid fa-location-crosshairs mr10"></i>현재 동네로 찾기
+          <button type="button" class=""  @click="searchNearbyByCurrentLocation">
+            <i class="fa-solid fa-location-crosshairs mr10"></i>근처 동네로 찾기
           </button>
         </div>
 
+        
+
       
         <div class="loca_boxli6 flexCol">
-          <h3 class="section-title">근처 동네</h3>
-          <ul class="region-list">
+          <h3 class="msg">근처 동네</h3>
+          <ul class="locaList">
             <li
               v-for="(region, index) in nearbyRegions"
               :key="index"
@@ -126,51 +132,14 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.region-search {
-  max-width: 600px;
-  margin: auto;
-  padding: 1rem;
+
+.loca_wrapwui {
+  margin-top: 20px;
+  /*border:1px solid pink;  */
 }
 
-.search-bar {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  margin-bottom: 12px;
-}
-.location-button {
-  width: 100%;
-  padding: 10px;
-  background-color: #ff9800;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 1rem;
-  cursor: pointer;
-  margin-bottom: 20px;
-}
-.section-title {
-  font-size: 1.1rem;
-  margin-bottom: 10px;
-}
-.region-list {
-  list-style: none;
-  padding: 0;
-}
-.region-item {
-  padding: 10px;
-  border-bottom: 1px solid #eee;
-  cursor: pointer;
-}
-.region-item:hover {
-  background-color: #fff3e0;
-}
-.loca_wrapwui {
-  border:1px solid pink;
-}
 .loca_boxfxp {
-  /* min-width:90vw; */
+  /*min-width:90vw; */
   border:none;
   border-radius: 5px;
   background-color: #ececec41;
@@ -192,27 +161,28 @@ onMounted(() => {
   border:none;
   border-radius: 10px;
   width: 100%;
-  /* min-width:90vw;  */
+  /*min-width:90vw; */
   position: relative;
 
 }
 
 .loca_boxe4z i {
   color:#fff;
-  /* padding: 0 20px;
-  position: absolute;
-  top:50%;
-  transform: translateY(-50%);
-  left:25%; */
+  /*padding: 0 20px;
+  //position: absolute;
+  //top:50%;
+  //transform: translateY(-50%);
+  //left:25%; */
 }
 
 .loca_boxe4z button {
   border:none;
   background-image: var(--gradient1);
+  /*margin: 0 10px; */
   border-radius: 10px;
   width: 100%;
   height: 38px;
-  /* max-width: 80vw; */
+  /*max-width: 80vw;  */
   color:#fff;
 }
 
@@ -230,5 +200,7 @@ onMounted(() => {
   line-height: 50px;
 
 }
+
+
 
 </style>

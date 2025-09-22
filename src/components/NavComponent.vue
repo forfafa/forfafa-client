@@ -1,7 +1,7 @@
 <template>
   <div class="navBox">
     <div class="area area1 flexType3">
-      <div class="navEach flexCol2">
+      <div class="navEach flexCol2" @click="goTo('/home')">
         <i class="fa-solid fa-house"></i>
         <p class="navCategory">홈</p>
       </div>
@@ -9,15 +9,15 @@
         <i class="fa-solid fa-user-group"></i>
         <p class="navCategory">파파모임</p>
       </div>
-      <div class="navEach flexCol2">
+      <div class="navEach flexCol2" @click="goTo('/map/landing')">
         <i class="fa-solid fa-map"></i>
         <p class="navCategory">파파지도</p>
       </div>
-      <div class="navEach flexCol2">
+      <div class="navEach flexCol2" @click="goTo('/community')">
         <i class="fa-solid fa-comments"></i>
         <p class="navCategory">커뮤니티</p>
       </div>
-      <div class="navEach flexCol2">
+      <div class="navEach flexCol2" @click="goTo('/mypage')">
         <i class="fa-solid fa-user"></i>
         <p class="navCategory">내정보</p>
       </div>
@@ -29,6 +29,11 @@
 
 export default {
   name: 'NavComponent',
+  methods: {
+    goTo(path) {
+      this.$router.push(path);
+    }
+  }
 }
 </script>
 

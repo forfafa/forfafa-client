@@ -9,38 +9,7 @@
           <mapPlacePieceComponent />
           <mapPlacePieceComponent />
           <mapPlacePieceComponent />
-
         </div>
-<!--        <div class="map_box2w9" id="mapArea">-->
-<!--          <div class="mag_boxatq">-->
-<!--            <input type="search" name="" id="" class="" placeholder="오늘은 어디로 갈까요?" >-->
-<!--            <i class="fa-solid fa-magnifying-glass"></i>-->
-<!--          </div>-->
-<!--          <div class="cat_boxatq flexType2">-->
-<!--            <div class="catBox flexType2">-->
-<!--              <i class="fa-solid fa-headphones"></i>-->
-<!--              <a href="#" class="category">놀이시설dd</a>-->
-<!--            </div>-->
-<!--            <div class="catBox flexType2">-->
-<!--              <i class="fa-regular fa-hospital"></i>-->
-<!--              <a href="#" class="category">병원</a>-->
-<!--            </div>-->
-<!--            <div class="catBox flexType2">-->
-<!--              <i class="fa-solid fa-gamepad"></i>-->
-<!--&lt;!&ndash;              <i class="fa-light fa-children"></i>&ndash;&gt;-->
-<!--              <a href="#" class="category">키즈카페</a>-->
-<!--            </div>-->
-<!--            <div class="catBox flexType2">-->
-<!--              <i class="fa-solid fa-utensils"></i>-->
-<!--              <a href="#" class="category">음식점</a>-->
-<!--            </div>-->
-<!--            <div class="catBox flexType2">-->
-<!--              <i class="fa-solid fa-headphones"></i>-->
-<!--              <a href="#" class="category">문화시설</a>-->
-<!--            </div>-->
-<!--          </div>-->
-<!--        </div>-->
-
         <NavComponent />
       </form>
     </div>
@@ -167,11 +136,11 @@ export default {
 
 .cat_boxatq .catBox {
   border-radius: 20px;
-  //border:1px solid var(--color1);
+  /*border:1px solid var(--color1);     */
   box-shadow: 1px 1px 2px #00000020;
-  //border-width: 1px;
+  /*border-width: 1px;
   //border-style: solid;
-  //border-image: var(--gradient1) 1;
+  //border-image: var(--gradient1) 1; */
   width: auto;
   height: 30px;
   line-height: 30px;
@@ -187,6 +156,5 @@ export default {
 }
 
 
-/* 자녀등록 input area css end   ------------------------------ */
 
 </style>
