@@ -36,7 +36,10 @@
         </div>
       </div>
 
-      <div class="branch-list">
+            <!-- 👇 새로 추가된 팝업 컴포넌트 -->
+      <MapLandingPopup :visibleBranches="visibleBranches" />
+
+      <!-- div class="branch-list">
         <div class="list-header">
           검색 결과: <strong>{{ visibleBranches.length }}</strong>건
         </div>
@@ -56,7 +59,8 @@
         <div v-if="!loading && visibleBranches.length === 0" class="no-results">
           주변에 장소 정보가 없습니다.
         </div>
-      </div>
+      </div -->
+      
     </div>
   </div>
 </template>
@@ -65,6 +69,7 @@
 /* global naver */
 import HeaderComponent from '@/components/HeaderComponent.vue'
 import NavComponent from '@/components/NavComponent.vue'
+import MapLandingPopup from '@/views/mapLandingPopup.vue'
 import locationIcon from '@/assets/img/location.png'
 
 import { ref, onMounted, computed } from 'vue'
@@ -270,12 +275,6 @@ function searchByKeyword(event) {
   alert(`'${event.target.value}' 키워드로 검색합니다.`)
 }
 
-function callPhone(telNo) {
-  if (confirm(`[☎ ${telNo}]\n전화통화 화면으로 이동 하시겠습니까?`)) {
-    location.href = `tel:${telNo}`
-  }
-}
-
 
 function waitForNaverMap() {
   return new Promise((resolve, reject) => {
@@ -293,12 +292,7 @@ function waitForNaverMap() {
 
 
 
-function formatDistance(distance) {
-  if (distance < 1000) {
-    return `${Math.round(distance)}m`;
-  }
-  return `${(distance / 1000).toFixed(1)}km`;
-}
+
 
 </script>
 
