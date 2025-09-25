@@ -5,6 +5,7 @@
       <div class="handle" @click="togglePopup"></div>
 
       <div class="summary" v-if="!isExpanded">
+         <p><i class="fa-solid fa-location-crosshairs mr10"></i>현재위치 처리 미적용</p>
         검색 결과: <strong>{{ visibleBranches.length }}</strong>건
         <div v-if="visibleBranches.length > 0">
           <h4>{{ visibleBranches[0].corpNm }}</h4>
@@ -15,7 +16,8 @@
 
       <div class="full-list" v-if="isExpanded">
         <ul>
-          <li v-for="branch in visibleBranches" :key="branch.BROF_CD">
+          <li v-for="branch in visibleBranches" :key="branch.coId">
+            <img v-if="branch.mainImg" :src="require(`@/assets/img/store/${branch.mainImg}`)" alt="main image" width="100%" height="200" />
             <h4>{{ branch.corpNm }}</h4>
             <p>{{ branch.addr }}</p>
             <p v-if="branch.distance">현재 위치에서 {{ formatDistance(branch.distance) }}</p>
