@@ -1,15 +1,6 @@
 
 
 
-육아지도 json 파일 예제??? 
-
-
- data = [
-        { "사업장명": "키즈가든", 
-         }
- ]; 
-
-
 api 명세 : map/getCorpList, 
 
   data = [
