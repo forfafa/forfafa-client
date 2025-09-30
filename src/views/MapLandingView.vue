@@ -113,11 +113,11 @@ onMounted(async () => {
       zoom: 15,
       minZoom: 13,
       maxZoom: 20,
-      mapTypeId: naver.maps.MapTypeId.NORMAL      
+      mapTypeId: naver.maps.MapTypeId.NORMAL
     })
 
     /* 변경점 */
-    naver.maps.Event.once(map.value, 'init', function () {       
+    naver.maps.Event.once(map.value, 'init', function () {
         map.value.setOptions({
             mapTypeControl: true,
             scaleControl: false,
@@ -144,9 +144,9 @@ onMounted(async () => {
         });
     });
 
-    
 
-   
+
+
 
   } catch (err) {
     error.value = '현재 위치를 확인할 수 없습니다. 위치 권한을 허용했는지 확인해주세요.';
@@ -175,9 +175,9 @@ function showBranchOnMap(branch) {
   const position = new naver.maps.LatLng(branch.lat, branch.lng);
   map.value.setCenter(position);
   map.value.setZoom(17);
-  
+
   openInfoWindow(branch);
-  
+
 }
 
 function openInfoWindow(branch) {
@@ -187,7 +187,7 @@ function openInfoWindow(branch) {
     infoWindows.value[index].open(map.value, markers.value[index]);
   }
 
-  
+
 }
 
 
@@ -198,7 +198,7 @@ async function loadBranchData() {
     return
   }
   console.log("111");
-  
+
   markers.value.forEach(marker => marker.setMap(null))
   markers.value = []
   infoWindows.value.forEach(info => info.close())
