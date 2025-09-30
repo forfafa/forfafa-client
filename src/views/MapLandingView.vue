@@ -69,7 +69,7 @@
 /* global naver */
 import HeaderComponent from '@/components/HeaderComponent.vue'
 import NavComponent from '@/components/NavComponent.vue'
-import MapLandingPopup from '@/views/mapLandingPopup.vue'
+import MapLandingPopup from '@/views/MapLandingPopup.vue'
 import locationIcon from '@/assets/img/location.png'
 
 import { ref, onMounted, computed } from 'vue'
