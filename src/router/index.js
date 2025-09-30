@@ -16,6 +16,8 @@ import HomePage from '@/views/Home.vue';
 import MapLandingView from '@/views/MapLandingView.vue';
 import MapPlaceListView from '@/views/MapPlaceListView.vue';
 import MapPlaceDetailView from '@/views/MapPlaceDetailView.vue';
+import BlogReviewView from '@/views/BlogReviewView.vue';
+import BlogReviewDetailView from '@/views/BlogReviewDetailView.vue';
 
 const routes = [
   { path: '/', component: LoginPage },
@@ -42,6 +44,16 @@ const routes = [
         path: '/map/placeDetail',
         name: 'MapPlaceDetail',
         component: MapPlaceDetailView,
+    },
+    {
+        path: '/map/blogReview',
+        name: 'BlogReview',
+        component: BlogReviewView,
+    },
+    {
+        path: '/map/blogReviewDetail',
+        name: 'BlogReviewDetail',
+        component: BlogReviewDetailView,
     }
 ];
 

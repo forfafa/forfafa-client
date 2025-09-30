@@ -62,86 +62,105 @@
 
           </div>
           <div class="infoBox infoBox4 flexType2">
-            <div class="facility">
-              <div class="faBack">
-                <i class="fa-solid fa-circle-check checkIcon1"></i>
-                <div class="flexCol2">
-                  <i class="fa-solid fa-car"></i>
-                  <p class="text">주차</p>
+            <swiper :slides-per-view="1" navigation pagination>
+            <swiper-slide v-for="(facility, index) in facilities" :key="index">
+
+              <div class="facility">
+                <div class="faBack">
+                  <i class="fa-solid fa-circle-check checkIcon1"></i>
+                  <div class="flexCol2">
+                    <i :class="facility.icon"></i>
+                    <p class="text">{{ facility.text }}</p>
+                  </div>
+                </div>
+                <div class="faOn">
+                  <i class="fa-solid fa-circle-check checkIcon2"></i>
+                  <div class="flexCol2">
+                    <i :class="facility.icon"></i>
+                    <p class="text">{{ facility.text }}</p>
+                  </div>
                 </div>
               </div>
-              <div class="faOn">
-                <i class="fa-solid fa-circle-check checkIcon2"></i>
-                <div class="flexCol2">
-                  <i class="fa-solid fa-car"></i>
-                  <p class="text">주차</p>
-                </div>
-              </div>
-            </div>
-            <div class="facility">
-              <div class="faBack">
-                <i class="fa-solid fa-circle-check checkIcon1"></i>
-                <div class="flexCol2">
-                  <i class="fa-solid fa-chair"></i>
-                  <p class="text">아기의자</p>
-                </div>
-              </div>
-              <div class="faOn">
-                <i class="fa-solid fa-circle-check checkIcon2"></i>
-                <div class="flexCol2">
-                  <i class="fa-solid fa-chair"></i>
-                  <p class="text">아기의자</p>
-                </div>
-              </div>
-            </div>
-            <div class="facility">
-              <div class="faBack">
-                <i class="fa-solid fa-circle-check checkIcon1"></i>
-                <div class="flexCol2">
-                  <i class="fa-solid fa-blender-phone"></i>
-                  <p class="text">수유실</p>
-                </div>
-              </div>
-              <div class="faOn">
-                <i class="fa-solid fa-circle-check checkIcon2"></i>
-                <div class="flexCol2">
-                  <i class="fa-solid fa-blender-phone"></i>
-                  <p class="text">수유실</p>
-                </div>
-              </div>
-            </div>
-            <div class="facility">
-              <div class="faBack">
-                <i class="fa-solid fa-circle-check checkIcon1"></i>
-                <div class="flexCol2">
-                  <i class="fa-solid fa-baby"></i>
-                  <p class="text">기저귀</p>
-                </div>
-              </div>
-              <div class="faOn">
-                <i class="fa-solid fa-circle-check checkIcon2"></i>
-                <div class="flexCol2">
-                  <i class="fa-solid fa-baby"></i>
-                  <p class="text">기저귀</p>
-                </div>
-              </div>
-            </div>
-            <div class="facility">
-              <div class="faBack">
-                <i class="fa-solid fa-circle-check checkIcon1"></i>
-                <div class="flexCol2">
-                  <i class="fa-solid fa-otter"></i>
-                  <p class="text">놀이시설</p>
-                </div>
-              </div>
-              <div class="faOn">
-                <i class="fa-solid fa-circle-check checkIcon2"></i>
-                <div class="flexCol2">
-                  <i class="fa-solid fa-otter"></i>
-                  <p class="text">놀이시설</p>
-                </div>
-              </div>
-            </div>
+<!--            <div class="facility">-->
+<!--              <div class="faBack">-->
+<!--                <i class="fa-solid fa-circle-check checkIcon1"></i>-->
+<!--                <div class="flexCol2">-->
+<!--                  <i class="fa-solid fa-car"></i>-->
+<!--                  <p class="text">주차</p>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--              <div class="faOn">-->
+<!--                <i class="fa-solid fa-circle-check checkIcon2"></i>-->
+<!--                <div class="flexCol2">-->
+<!--                  <i class="fa-solid fa-car"></i>-->
+<!--                  <p class="text">주차</p>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--            <div class="facility">-->
+<!--              <div class="faBack">-->
+<!--                <i class="fa-solid fa-circle-check checkIcon1"></i>-->
+<!--                <div class="flexCol2">-->
+<!--                  <i class="fa-solid fa-chair"></i>-->
+<!--                  <p class="text">아기의자</p>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--              <div class="faOn">-->
+<!--                <i class="fa-solid fa-circle-check checkIcon2"></i>-->
+<!--                <div class="flexCol2">-->
+<!--                  <i class="fa-solid fa-chair"></i>-->
+<!--                  <p class="text">아기의자</p>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--            <div class="facility">-->
+<!--              <div class="faBack">-->
+<!--                <i class="fa-solid fa-circle-check checkIcon1"></i>-->
+<!--                <div class="flexCol2">-->
+<!--                  <i class="fa-solid fa-blender-phone"></i>-->
+<!--                  <p class="text">수유실</p>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--              <div class="faOn">-->
+<!--                <i class="fa-solid fa-circle-check checkIcon2"></i>-->
+<!--                <div class="flexCol2">-->
+<!--                  <i class="fa-solid fa-blender-phone"></i>-->
+<!--                  <p class="text">수유실</p>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--            <div class="facility">-->
+<!--              <div class="faBack">-->
+<!--                <i class="fa-solid fa-circle-check checkIcon1"></i>-->
+<!--                <div class="flexCol2">-->
+<!--                  <i class="fa-solid fa-baby"></i>-->
+<!--                  <p class="text">기저귀</p>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--              <div class="faOn">-->
+<!--                <i class="fa-solid fa-circle-check checkIcon2"></i>-->
+<!--                <div class="flexCol2">-->
+<!--                  <i class="fa-solid fa-baby"></i>-->
+<!--                  <p class="text">기저귀</p>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--            <div class="facility">-->
+<!--              <div class="faBack">-->
+<!--                <i class="fa-solid fa-circle-check checkIcon1"></i>-->
+<!--                <div class="flexCol2">-->
+<!--                  <i class="fa-solid fa-otter"></i>-->
+<!--                  <p class="text">놀이시설</p>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--              <div class="faOn">-->
+<!--                <i class="fa-solid fa-circle-check checkIcon2"></i>-->
+<!--                <div class="flexCol2">-->
+<!--                  <i class="fa-solid fa-otter"></i>-->
+<!--                  <p class="text">놀이시설</p>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
 <!--            <div class="facility">-->
 <!--              <i class="fa-solid fa-circle-check checkIcon"></i>-->
 <!--              <div class="flexCol2">-->
@@ -157,6 +176,8 @@
 <!--              </div>-->
 <!--            </div>-->
 
+            </swiper-slide>
+            </swiper>
           </div>
         </div>
 
@@ -168,11 +189,19 @@
 
 
 <script>
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 import MapHeaderComponent from '@/components/MapHeaderComponent.vue'
 import NavComponent from '@/components/NavComponent.vue'
 
 export default {
-  components: { MapHeaderComponent,NavComponent },
+  components: {
+    Swiper,
+    SwiperSlide,
+    MapHeaderComponent,
+    NavComponent },
   data() {
     return {
       code: '',
@@ -183,6 +212,12 @@ export default {
       kids: [
         {}
       ],
+      facilities: [
+        { icon: 'fa-solid fa-car', text: '주차' },
+        { icon: 'fa-solid fa-wifi', text: '와이파이' },
+        { icon: 'fa-solid fa-baby', text: '유아용품' }
+        // 필요에 따라 추가
+      ]
     }
   },
   props: {
