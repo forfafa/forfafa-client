@@ -13,9 +13,11 @@ import MyPage from '@/views/MyPage.vue';
 import HomePage from '@/views/Home.vue';
 
 // --map 관련
-import mapLandingView from '@/views/mapLandingView.vue';
-import MapPlaceListView from '@/views/mapPlaceListView.vue';
-import mapPlaceDetailView from '@/views/mapPlaceDetailView.vue';
+import MapLandingView from '@/views/MapLandingView.vue';
+import MapPlaceListView from '@/views/MapPlaceListView.vue';
+import MapPlaceDetailView from '@/views/MapPlaceDetailView.vue';
+import BlogReviewView from '@/views/BlogReviewView.vue';
+import BlogReviewDetailView from '@/views/BlogReviewDetailView.vue';
 
 const routes = [
   { path: '/', component: LoginPage },
@@ -28,9 +30,31 @@ const routes = [
   { path: '/registMember', component: RegistMemberPage },
   { path: '/community', component: CommunityPage },
   { path: '/mypage', component: MyPage },
-  { path: '/map/landing', name: 'mapLanding', component: mapLandingView },
-  { path: '/map/placeList', name: 'mapPlaceList', component: MapPlaceListView },
-  { path: '/map/placeDetail', name: 'mapPlaceDetail', component: mapPlaceDetailView },
+    {
+        path: '/map/landing',
+        name: 'mapLanding',
+        component: MapLandingView,
+    },
+    {
+        path: '/map/placeList',
+        name: 'MapPlaceList',
+        component: MapPlaceListView,
+    },
+    {
+        path: '/map/placeDetail',
+        name: 'MapPlaceDetail',
+        component: MapPlaceDetailView,
+    },
+    {
+        path: '/map/blogReview',
+        name: 'BlogReview',
+        component: BlogReviewView,
+    },
+    {
+        path: '/map/blogReviewDetail',
+        name: 'BlogReviewDetail',
+        component: BlogReviewDetailView,
+    }
 ];
 
 const router = createRouter({

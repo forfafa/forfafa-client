@@ -2,6 +2,8 @@
 <template>
   <transition name="slide-up">
     <div class="bottom-sheet" :class="{ expanded: isExpanded }">
+       <!-- 닫기 버튼 -->
+      <button class="close-btn" @click="closePopup">✕</button>
       <div class="handle" @click="togglePopup"></div>
 
       <div class="summary" v-if="!isExpanded">
@@ -52,6 +54,11 @@ function callPhone(telNo) {
     location.href = `tel:${telNo}`
   }
 }
+
+// 팝업 닫기 (팝업 숨김)
+function closePopup() {
+  isExpanded.value = false
+}
 </script>
 
 
@@ -85,5 +92,16 @@ function callPhone(telNo) {
 
 .summary, .full-list {
   padding: 16px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 2;          /* handle, 텍스트보다 위에 표시 */
 }
 </style>
