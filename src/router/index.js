@@ -14,6 +14,7 @@ import HomePage from '@/views/Home.vue';
 
 // --map 관련
 import MapLandingView from '@/views/MapLandingView.vue';
+import MapLandingPopup from '@/views/MapLandingPopup.vue';
 import MapPlaceListView from '@/views/MapPlaceListView.vue';
 import MapPlaceDetailView from '@/views/MapPlaceDetailView.vue';
 import BlogReviewView from '@/views/BlogReviewView.vue';
@@ -34,6 +35,11 @@ const routes = [
         path: '/map/landing',
         name: 'mapLanding',
         component: MapLandingView,
+    },
+    {
+        path: '/map/landingPopup',
+        name: 'mapLandingPopup',
+        component: MapLandingPopup,
     },
     {
         path: '/map/placeList',

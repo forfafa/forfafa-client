@@ -1,13 +1,258 @@
+@charset "utf-8";
 /* 1. 색상 변수 */
 :root {
-  --primary-color: #ff9800;
-  --primary-hover: #e68900;
-  --secondary-color: #2196f3;
-  --secondary-hover: #1976d2;
-  --error-color: #f44336;
-  --disabled-color: #ccc;
-  --text-on-primary: #fff;
+    --primary-color: #ff9800;
+    --primary-hover: #e68900;
+    --secondary-color: #2196f3;
+    --secondary-hover: #1976d2;
+    --error-color: #f44336;
+    --disabled-color: #ccc;
+    --text-on-primary: #fff;
+    --baseBackground:#fff;
+    --baseForeground:#000;    
+    --color_gray01:#203442;
+    --color_gray02:#2f4656;
+    --color_gray03:#3e5463;
+    --color_gray04:#536876;
+    --color_gray05:#637283;
+    --color_gray06:#798ca7;
+    --color_gray07:#7e8998;    
+    --color_gray08:#98a2b0;
+    --color_gray09:#b3bcc9;
+    --color_gray10:#c0c8d5;
+    --color_gray11:#d3dbe3;
+    --color_gray12:#e8edf2;
+    --color_gray13:#ebf3f7;
+    --color_gray14:#f9fcfe; /*f2f5fa*/
+    --color_gray15:#f9fbfc;
+    --color_gray16:#f9fafa;
+    --color_gray17:#4a506b;
+    --color_gray18:#f5f7fa;
+    --color_gray19:#ebeef3;
+    --color_gray20:#a1a9b4;
+    --color_base01:#046fd9;
+    --color_base02:#90cef3;
+    --color_base03:#17a8a3;
+    --color_base04:#94cc2b;
+    --color_base05:#ffb81c;
+    --color_base06:#50b848;
+    --color_base07:#62a362;
+    --color_base08:#f08300;
+    --color_base09:#fae100;
+    --color_base10:#b8e6bf;
+    --color_base11:#f0faf2;
+    --color_base12:#f7f7f9;
+    --color_base13:#e3fae6;
+    --color_base14:#fcfae7;
+    --color_white:#fff;
+    --color_black:#000;    
+    --color_point:#e6230a;
+    --color_error:#ff4019;
+    --color_import:#e54c07;    
+    --color_default:#536876;
+    --color_blue1:#047df5;
+    --color_blue2:#6086a3;
+    --color_blue3:#2b65ce;
+    --color_blue4:#a5c5ff;
+    --color_blue5:#3388df;
+    --color_blue6:#153267;
+    --color_blue7:#c8e1fa;
+    --color_blue8:#d4e4ff;
+    --color_lightBlue1:#b5d9fd; /*74%*/
+    --color_lightBlue2:#e8f3fe; /*92%*/ 
+    --color_lightBlue3:#f0f4f7;
+    --color_lightBlue4:#e2eff6;
+    --color_lightBlue5:#b8d5e5;
+    --color_lightBlue6:#e9f1fc;
+    --color_lightBlue7:#ecf6ff;
+    --color_lightGreen1:#b5e1b2; /*58%*/
+    --color_lightGreen2:#e8f5e7; /*87%*/ 
+    --color_lightGreen3:#f1f9f0; /*92%*/ 
+    --color_lightGreen4:#ecf8f0; 
+    --color_lightGreen5:#eaf9fb;  
+    --color_lightOrange1:#fcefe7; 
+    --color_lightOrange2:#fef8d7; 
+    --color_lightPink1:#f7f0ff;
+    --color_lightViolet1:#e9e9ff;
+    --color_brown:#3c1e1e;
+    --vipColor_green:#4d8c2c;
+    --vipColor_royal:#c72a2e;
+    --vipColor_gold:#e3a13b;
+    --vipColor_topclass:#8357a8;
+    --awradsColor:#f9f5ef;
+    --awradsColor_champ:#853a3a;
+    --awradsColor_gold:#9a783c;
+    --awradsColor_silver:#98a2b0;
+    --awradsColor_bronze:#b27159;
+    --awradsColor_challen:#95ae4e;
+    --size-button76:4.75rem; /*76px*/
+    --size-button56:3.5rem; /*56px*/
+    --size-button40:2.5rem; /*40px*/    
+    --size-button32:2.0rem; /*32px*/
+    --size-radius16:1.0rem;
+    --size-radius12:.75rem;
+    --size-radius8:.5rem;
+    --size-radius4:.25rem;
+    --size-border:1px;
+    --space8:.5rem;
+    --space16:1.0rem;
+    --space20:1.25rem;
+    --space24:1.5rem;
+    --space32:2.0rem;    
+    --space40:2.5rem;
+    --size2:.125rem;
+    --size3:.1875rem;
+    --size4:.25rem;
+    --size5:.3125rem;
+    --size6:.375rem;
+    --size7:.4375rem;
+    --size8:.5rem;
+    --size9:.5625rem;
+    --size10:.625rem;
+    --size11:.6875rem;
+    --size12:.75rem;
+    --size13:.8125rem;
+    --size14:.875rem;
+    --size15:.9375rem;
+    --size16:1.0rem;
+    --size17:1.0625rem;
+    --size18:1.125rem;
+    --size20:1.25rem;
+    --size22:1.375rem;
+    --size24:1.5rem;
+    --size26:1.625rem;
+    --size27:1.6875rem;
+    --size28:1.75rem;
+    --size30:1.875rem;
+    --size32:2.0rem;
+    --size34:2.125rem;
+    --size36:2.25rem;
+    --size38:2.375rem;
+    --size40:2.5rem;
+    --size42:2.625rem;
+    --size44:2.75rem;
+    --size46:2.875rem;
+    --size48:3.0rem;
+    --size50:3.125rem;
+    --size51:3.1875rem;
+    --size52:3.25rem;
+    --size54:3.375rem;
+    --size55:3.4375rem;
+    --size56:3.5rem;
+    --size58:3.625rem;
+    --size60:3.75rem;
+    --size64:4.0rem;
+    --size66:4.125rem;
+    --size68:4.25rem;
+    --size70:4.375rem;
+    --size72:4.5rem;
+    --size74:4.625rem;
+    --size76:4.75rem;
+    --size78:4.875rem;
+    --size80:5.0rem;
+    --size84:5.25rem;
+    --size86:5.375rem;
+    --size88:5.5rem;
+    --size92:5.75rem;
+    --size94:5.875rem;
+    --size95:5.9375rem;
+    --size96:6.0rem;
+    --size100:6.25rem;
+    --size104:6.5rem;
+    --size106:6.625rem;
+    --size108:6.75rem;
+    --size110:6.875rem;
+    --size112:7.0rem;
+    --size116:7.25rem;
+    --size120:7.5rem;
+    --size122:7.625rem;
+    --size124:7.75rem;
+    --size125:7.8125rem;
+    --size126:7.875rem;
+    --size128:8.0rem;
+    --size132:8.25rem;
+    --size136:8.5rem;
+    --size138:8.625rem;
+    --size140:8.75rem;
+    --size144:9.0rem;
+    --size148:9.25rem;
+    --size152:9.5rem;
+    --size156:9.75rem;
+    --size158:9.875rem;
+    --size160:10.0rem;
+    --size164:10.25rem;
+    --size168:10.5rem;
+    --size172:10.75rem;
+    --size176:11.0rem;
+    --size180:11.25rem;
+    --size184:11.5rem;
+    --size192:12.0rem;
+    --size200:12.5rem;
+    --size208:13.0rem;
+    --size218:13.625rem;
+    --size220:13.75rem;
+    --size224:14.0rem;
+    --size228:14.25rem;
+    --size236:14.75rem;
+    --size240:15.0rem;
+    --size248:15.5rem;
+    --size256:16.0rem;
+    --size260:16.25rem;
+    --size264:16.5rem;
+    --size276:17.25rem;
+    --size280:17.5rem;
+    --size288:18.0rem;
+    --size294:18.375rem;
+    --size320:20.0rem;
+    --size330:20.625rem;
+    --size390:24.375rem;
+    --size414:25.875rem;
+    --size424:26.5rem;
+    --size480:30.0rem;
+    --size540:33.75rem;
+    --size640:40.0rem;
+    --size828:51.75rem;
+    --size980:61.25rem;    
+    --fweight700:700;
+    --fweight500:500;
+    --fweight400:400;
+    --fweight300:300;
+    --fweight200:200;    
+    --hfsize2:1.625rem; /*26px*/
+    --hfsize3:1.5rem; /*24px*/
+    --hfsize4:1.25rem; /*20px*/
+    --hfsize5:1.125rem; /*18px*/
+    --hfsize6:1.0rem; /*16px*/
+    --fsize1:1.0rem; /*16px*/
+    --fsize2:.9375rem; /*15px*/
+    --fsize3:.875rem; /*14px*/
+    --fsize4:.8125rem; /*13px*/
+    --fsize5:1.0625rem; /*17px*/
+    --fsize6:1.125rem; /*18px*/
+    --fsize7:1.875rem; /*30px*/
+    --fsize8:2.0rem; /*32px*/
+    --fsize9:1.75rem; /*28px*/
+    --fsize10:.75rem; /*12px*/
+    --fsize11:.6875rem; /*11px*/
+    --fsize12:1.375rem; /*22px*/
+    --fsize13:1.1875rem; /*19px*/
+    --lineHeight1:1.375rem; /*22px*/
+    --lineHeight2:1.5rem; /*24px*/
+    --lineHeight3:2.0rem; /*32px*/
+    --lineHeight4:2.5rem; /*40px*/
+    --lineHeight5:1.25rem; /*20px*/
+    --lineHeight6:1.75rem; /*28px*/
+    --lineHeight7:1.125rem; /*18px*/
+    --lineHeight8:2.25rem; /*36px*/
+    --lineHeight9:1.0rem; /*16px*/
+    --icon_size30:1.875rem;
+    --icon_size24:1.5rem;
+    --icon_size80:5.0rem;
+    --sizeFix:1.25rem; /*20px*/
+    --default_font:'roboto','NotoSans','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','돋움',dotum,sans-serif;
 }
+
+
 
 /* 2. 기본 레이아웃 – 모바일 우선 */
 .container {

@@ -1,41 +1,51 @@
 <!-- SearchResultPopup.vue -->
 <template>
   <transition name="slide-up">
-    <div class="bottom-sheet" :class="{ expanded: isExpanded }">
-       <!-- 닫기 버튼 -->
-      <button class="close-btn" @click="closePopup">✕</button>
-      <div class="handle" @click="togglePopup"></div>
+     <div class="modal-overlay" @click.self="$emit('close')">
+      
+      <div class="modal-content">
+        <div class="popup-handle"></div>
+          <button class="close-btn" @click="$emit('close')">✕</button>
+          <div class="handle" @click="togglePopup"></div>
 
-      <div class="summary" v-if="!isExpanded">
-         <p><i class="fa-solid fa-location-crosshairs mr10"></i>현재위치 처리 미적용</p>
-        검색 결과: <strong>{{ visibleBranches.length }}</strong>건
-        <div v-if="visibleBranches.length > 0">
-          <h4>{{ visibleBranches[0].corpNm }}</h4>
-          <p>{{ visibleBranches[0].addr }}</p>
-        </div>
-        <div v-else class="no-results">주변에 장소 정보가 없습니다.</div>
-      </div>
+          <div class="summary" v-if="!isExpanded">
+            <!-- p><i class="fa-solid fa-location-crosshairs mr10"></i>현재위치 처리 미적용</p -->
+            검색 결과: <strong>{{ visibleBranches.length }}</strong>건
+            <div class="map_boxzzl">
+              <MapPlacePieceComponent />
+            </div>
+          </div>
 
-      <div class="full-list" v-if="isExpanded">
+      <div class="full-list">
         <ul>
-          <li v-for="branch in visibleBranches" :key="branch.coId">
-            <img v-if="branch.mainImg" :src="require(`@/assets/img/store/${branch.mainImg}`)" alt="main image" width="100%" height="200" />
-            <h4>{{ branch.corpNm }}</h4>
-            <p>{{ branch.addr }}</p>
-            <p v-if="branch.distance">현재 위치에서 {{ formatDistance(branch.distance) }}</p>
-          </li>
-          <li class="branch-actions">
-              <button @click="callPhone(branch.tel)">전화</button>
+          <li v-for="branch in visibleBranches" :key="branch.coId" >
+            <div class="branch-info"  @click="goToBranchDetail(branch)">
+              <img v-if="branch.mainImg" :src="require(`@/assets/img/store/${branch.mainImg}`)" alt="main image" width="100%" height="200" />
+              <h4>{{ branch.corpNm }}</h4>
+              <p>{{ branch.addr }}</p>
+              <p v-if="branch.distance">현재 위치에서 {{ formatDistance(branch.distance) }}</p>
+            </div>
+            <div class="branch-actions">
+
+              <button @click="callPhone(branch.tel)">전화</button>              
               <button @click="showOnMap(branch)">지도</button>
+            </div>
           </li>
         </ul>
       </div>
+      </div>
+      
     </div>
   </transition>
 </template>
 
+
+
+
 <script setup>
 import { defineProps, ref } from 'vue'
+import { useRouter } from 'vue-router'
+const router = useRouter()
 
 defineProps({ visibleBranches: Array })
 const isExpanded = ref(false)
@@ -55,44 +65,84 @@ function callPhone(telNo) {
   }
 }
 
-// 팝업 닫기 (팝업 숨김)
-function closePopup() {
-  isExpanded.value = false
+
+function goToBranchDetail(branch) {
+  router.push({
+    path: '/map/placeDetail',
+    query: {
+      coId: branch.coId,
+      corpNm: branch.corpNm
+    }
+  })
 }
+
+// 팝업 닫기 (팝업 숨김)
+//function closePopup() {
+//  isExpanded.value = false
+//}
 </script>
 
 
 <style scoped>
-.bottom-sheet {
+
+
+.modal-overlay {
   position: fixed;
-  bottom: 0;
+  top: 0;
   left: 0;
-  right: 0;
-  background: #fff;
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-  transition: height 0.3s ease;
-  overflow: hidden;
-  height: 120px;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4); /* 어두운 배경 */
+  display: flex;
+  justify-content: center;
+  align-items: center; /* 중앙 정렬 */
+  z-index: 1000;
 }
 
-.bottom-sheet.expanded {
-  height: 70vh;
+
+.modal-content {
+  margin-top: 80px;
+  width: 97%;
+  height: 100%;
+  background: white;
+   border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  box-sizing: border-box;
+  overflow-y: auto;
+  animation: floatUp 0.3s ease-out;
+  position: relative;
+  justify-content: center;  /* 가로 중앙 정렬 */
+  align-items: center;      /* 세로 중앙 정렬 */
 }
 
-.handle {
+/* 상단 핸들바 */
+.popup-handle {
   width: 40px;
-  height: 6px;
+  height: 5px;
   background: #ccc;
   border-radius: 3px;
-  margin: 8px auto;
-  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-.summary, .full-list {
-  padding: 16px;
+/* 트랜지션 */
+.popup-slide-enter-active,
+.popup-slide-leave-active {
+  transition: transform 2s ease;
 }
+.popup-slide-enter-from,
+.popup-slide-leave-to {
+  transform: translateY(100%);
+}
+.popup-slide-enter-to,
+.popup-slide-leave-from {
+  transform: translateY(0);
+}
+
+
 
 .close-btn {
   position: absolute;

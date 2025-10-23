@@ -1,10 +1,6 @@
 <template>
   <div id="app">
     <div class="container">
-      <div class="guide1"></div>
-      <div class="guide2"></div>
-      <div class="guide3"></div>
-      <div class="guide4"></div>
       <router-view></router-view>
     </div>
   </div>

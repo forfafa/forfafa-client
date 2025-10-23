@@ -93,7 +93,8 @@ const getNearbyNeighborhood = async (latitude, longitude) => {
   const response = await axios.post(base + '/api/map/geocode', {
       latitude: latitude,
       longitude: longitude, 
-      coordinate: ""
+      coordinate: '',
+      coid : '',
   })
   console.log("api/map/geocode", response) 
 

@@ -1,297 +1,84 @@
 <template>
+  <HeaderComponent />
   <div class="map_wrapwui">
-    <HeaderComponent />
-    <NavComponent />
+    
+    
 
     <div class="areaWrap">
-      <div class="map_box2w9" id="map">
-        <div v-if="loading" class="map_overlay">로딩 중...</div>
-        <div v-if="error" class="map_overlay">{{ error }}</div>
+      <MapHeaderComponent 
+       :loading="false"
+        :error="''"
+        @category-selected="handleCategorySelected"
+        @region-completed="handleRegionCompleted"
+        @branches-updated="handleBranchesUpdated"
+      />
 
-        <div class="mag_boxatq">
-          <input type="search" placeholder="오늘은 어디로 갈까요?" @keyup.enter="searchByKeyword">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </div>
-        <div class="cat_boxatq flexType2">
-          <div class="catBox flexType2" @click="completeRegion('놀이시설')">
-            <i class="fa-solid fa-headphones"></i>
-            <span class="category">놀이시설</span>
-          </div>
-          <div class="catBox flexType2" @click="completeRegion('병원')">
-            <i class="fa-regular fa-hospital"></i>
-            <span class="category">병원</span>
-          </div>
-          <div class="catBox flexType2" @click="completeRegion('키즈카페')">
-            <i class="fa-solid fa-gamepad"></i>
-            <span class="category">키즈카페</span>
-          </div>
-          <div class="catBox flexType2" @click="completeRegion('음식점')">
-            <i class="fa-solid fa-utensils"></i>
-            <span class="category">음식점</span>
-          </div>
-          <div class="catBox flexType2" @click="completeRegion('문화시설')">
-            <i class="fa-solid fa-headphones"></i>
-            <span class="category">문화시설</span>
-          </div>
-        </div>
-      </div>
 
-            <!-- 👇 새로 추가된 팝업 컴포넌트 -->
-      <MapLandingPopup :visibleBranches="visibleBranches" />
+     
 
-      <!-- div class="branch-list">
-        <div class="list-header">
-          검색 결과: <strong>{{ visibleBranches.length }}</strong>건
-        </div>
-        <ul>
-          <li v-for="branch in visibleBranches" :key="branch.BROF_CD">
-            <div class="branch-info">
-              <h4>{{ branch.corpNm }}</h4>
-              <p>{{ branch.addr }}</p>
-              <p v-if="branch.distance">현재 위치에서 {{ formatDistance(branch.distance) }}</p>
-            </div>
-            <div class="branch-actions">
-              <button @click="callPhone(branch.REP_TELNO)">전화</button>
-              <button @click="showOnMap(branch)">지도</button>
-            </div>
-          </li>
-        </ul>
-        <div v-if="!loading && visibleBranches.length === 0" class="no-results">
-          주변에 장소 정보가 없습니다.
-        </div>
-      </div -->
-      
     </div>
   </div>
+
+  <!-- div :class="{ typeRecommProd: true, active: visibleBranches.length > 0 }"-->
+
+  <div class="typeRecommProd active">
+      <button type="button" id="btnRecommProd" class="btnRecommProd" @click="isModalOpen = true">
+        <div class="summary">
+          <span v-if="visibleBranches.length">
+             주변 정보 : <strong>{{ visibleBranches.length }}</strong>건
+            <h4>{{ visibleBranches[0].corpNm }}</h4>
+            <p>{{ visibleBranches[0].addr }}</p>
+          </span>
+          <span v-else class="no-results">주변에 장소 정보가 없습니다.</span>
+        </div>
+      </button>
+  </div>
+  <NavComponent />
+
+
+  
+  <MapLandingPopup v-if="isModalOpen" @close="isModalOpen = false" :visibleBranches="visibleBranches" />
 </template>
 
 <script setup>
-/* global naver */
+
+import MapHeaderComponent from '@/components/MapHeaderComponent.vue';
 import HeaderComponent from '@/components/HeaderComponent.vue'
 import NavComponent from '@/components/NavComponent.vue'
 import MapLandingPopup from '@/views/MapLandingPopup.vue'
-import locationIcon from '@/assets/img/location.png'
 
-import { ref, onMounted, computed } from 'vue'
-import { useRouter } from 'vue-router'
-import axios from 'axios'
+import { ref, onMounted} from 'vue'
+//import { useRouter } from 'vue-router'
+//import axios from 'axios'
+const visibleBranches = ref([]);   // 부모 내부 상태
 
-const router = useRouter()
-const loading = ref(true)
-const error = ref(null)
 
-const map = ref(null)
-const centerLatLng = ref(null)
-const latitude = ref('')
-const longitude = ref('')
+/* ---------- 모달팝업 상태 ---------- */
+const isModalOpen = ref(false)
 
-const allBranches = ref([])
-const markers = ref([])
-const infoWindows = ref([])
+/* ---------- 3️⃣  이벤트 핸들러 ---------- */
+function handleCategorySelected(cat) {
+  // 카테고리 선택 시, 필요한 로직(필터링 등)을 여기에 구현
+  console.log('선택된 카테고리:', cat);
+}
 
-const visibleBranches = computed(() => {
-  if (!map.value || allBranches.value.length === 0) return []
-  const mapBounds = map.value.getBounds()
-  return allBranches.value
-    .filter(branch => {
-      const point = new naver.maps.LatLng(branch.lat, branch.lng)
-      return mapBounds.hasPoint(point)
-    })
-    .sort((a, b) => a.distance - b.distance)
-})
+function handleRegionCompleted(region) {
+  // 지역 완성 시 필요한 로직(필터링 등)을 여기에 구현
+  console.log('완료된 지역:', region);
+}
 
+
+function handleBranchesUpdated(branches) {
+  // 지점 목록이 업데이트 되었을 때 필요한 로직을 여기에 구현
+  console.log('업데이트된 지점 목록:', branches);
+  visibleBranches.value = branches;   // 부모 상태 갱신
+}
+
+// -------------- 마운트 시 데이터 로딩 ------------------
 onMounted(async () => {
-  try {
-    await waitForNaverMap(); // ← 추가된 대기 함수
-    const coords = await getCurrentLocation()
-    latitude.value = coords.latitude
-    longitude.value = coords.longitude
-    centerLatLng.value = new naver.maps.LatLng(latitude.value, longitude.value)
-
-    map.value = new naver.maps.Map('map', {
-      center: centerLatLng.value,
-      zoom: 15,
-      minZoom: 13,
-      maxZoom: 20,
-      mapTypeId: naver.maps.MapTypeId.NORMAL
-    })
-
-    /* 변경점 */
-    naver.maps.Event.once(map.value, 'init', function () {
-        map.value.setOptions({
-            mapTypeControl: true,
-            scaleControl: false,
-            logoControl: false,
-            zoomControl: false,
-        });
-
-        // ✅ 내 위치 마커 추가
-        new naver.maps.Marker({
-          position: centerLatLng.value,
-          map: map.value,
-          title: '내 위치',
-          icon: {
-            url: locationIcon,
-            size: new naver.maps.Size(28, 40),
-            scaledSize: new naver.maps.Size(28, 40)
-          }
-        })
-
-        showBranchOnMap(coords);
-
-        naver.maps.Event.addListener(map.value, 'idle', function() {
-          loadBranchData();
-        });
-    });
-
-
-
-
-
-  } catch (err) {
-    error.value = '현재 위치를 확인할 수 없습니다. 위치 권한을 허용했는지 확인해주세요.';
-    console.error(err)
-  } finally {
-    loading.value = false
-  }
+  
+  console.log('MapLandingView mounted')
 })
-
-
-const getCurrentLocation = () => {
-  return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) {
-      reject(new Error('Geolocation is not supported.'));
-    } else {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => resolve(pos.coords),
-        (err) => reject(err),
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-      );
-    }
-  });
-};
-
-function showBranchOnMap(branch) {
-  const position = new naver.maps.LatLng(branch.lat, branch.lng);
-  map.value.setCenter(position);
-  map.value.setZoom(17);
-
-  openInfoWindow(branch);
-
-}
-
-function openInfoWindow(branch) {
-  const index = allBranches.value.findIndex(b => b.coId === branch.coId);
-  if (index !== -1) {
-    infoWindows.value.forEach(iw => iw.close());
-    infoWindows.value[index].open(map.value, markers.value[index]);
-  }
-
-
-}
-
-
-
-async function loadBranchData() {
-  if (!map.value || !centerLatLng.value) {
-    console.warn('지도 또는 중심 좌표가 설정되지 않았습니다.')
-    return
-  }
-  console.log("111");
-
-  markers.value.forEach(marker => marker.setMap(null))
-  markers.value = []
-  infoWindows.value.forEach(info => info.close())
-  infoWindows.value = []
-
-  const bounds = map.value.getBounds()
-
-  try {
-    const base = process.env.API_BASE_URL || 'http://localhost:8080'
-    const response = await axios.post(base + '/api/map/getCorpList', {
-      latitude: latitude.value,
-      longitude: longitude.value,
-      coordinate: bounds.toString()
-    })
-
-    console.log("response:==" + response.data)
-
-    const branches = response.data.data || []
-
-    allBranches.value = branches.map(branch => {
-      const branchPoint = new naver.maps.Point(branch.lat, branch.lng)
-      const distance = map.value.getProjection().getDistance(centerLatLng.value, branchPoint)
-      return { ...branch, distance }
-    })
-
-    allBranches.value.forEach((branch, index) => {
-      const position = new naver.maps.LatLng(branch.lat, branch.lng)
-
-      const marker = new naver.maps.Marker({
-        position,
-        map: map.value,
-        title: `${branch.corpNm}[${index}]`,
-        icon: {
-          url: locationIcon,
-          size: new naver.maps.Size(28, 40),
-          scaledSize: new naver.maps.Size(28, 40)
-        }
-      })
-
-      const infoWindow = new naver.maps.InfoWindow({
-        content: `
-          <div class="map-infowindow">
-            <strong>${branch.corpNm}</strong>
-            <p>${branch.addr.substring(0, 14)}...</p>
-            <span>☎ ${branch.tel}</span>
-          </div>
-        `,
-        maxWidth: 180,
-        backgroundColor: 'transparent',
-        borderWidth: 0,
-        disableAnchor: true
-      })
-
-      markers.value.push(marker)
-      infoWindows.value.push(infoWindow)
-
-      naver.maps.Event.addListener(marker, 'click', () => {
-        infoWindows.value.forEach(iw => iw.close())
-        infoWindow.open(map.value, marker)
-      })
-    })
-  } catch (e) {
-    console.error('지점 데이터 로딩 실패:', e)
-    error.value = '데이터를 불러오는 중 오류가 발생했습니다.'
-  }
-}
-
-function completeRegion(category) {
-  alert(`${category} 목록으로 이동합니다.`)
-  router.push({ path: '/map/placeList', query: { category } });
-}
-
-function searchByKeyword(event) {
-  alert(`'${event.target.value}' 키워드로 검색합니다.`)
-}
-
-
-function waitForNaverMap() {
-  return new Promise((resolve, reject) => {
-    console.log(reject)
-    const check = () => {
-      if (window.naver && window.naver.maps) {
-        resolve();
-      } else {
-        setTimeout(check, 100);
-      }
-    };
-    check();
-  });
-}
-
-
-
 
 
 </script>
@@ -477,5 +264,42 @@ function waitForNaverMap() {
 }
 :deep(.map-infowindow p) {
   margin: 0;
+}
+
+
+.typeRecommProd.active {
+  bottom: var(--size70);
+}
+
+.typeRecommProd {
+  position: fixed;
+  bottom: calc(var(--size20) * -1);
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: var(--size12) var(--size24) var(--size32);
+  margin-bottom: calc(env(safe-area-inset-bottom) / 2);
+  border-radius: var(--size20) var(--size20) 0 0  ;
+  background: var(--color1);
+  box-shadow: 0 calc(var(--size4) + -1)  var(--size6) var(--size4) rgba(211,219,228,.8);
+  transition: bottom .3s ease-in-out;
+  -webkit-transition: bottom .3s ease-in-out;
+  z-index: 999;
+}
+
+.btnRecommProd {
+  /*position: absolute; */
+  left: 50px;
+  transform: translate(5%, 0%);
+  background-color: transparent; /* 배경 투명 */
+  border: none; /* 테두리 제거 */
+  color: #fff; /* 글자색 */
+  font-size: var(--size12);
+  cursor: pointer;
+}
+
+.no-results {
+  text-align: center;
+  color: #fff;
 }
 </style>

@@ -42,11 +42,13 @@ export default {
 
 .navBox {
   background-color: #fff;
-  width: 90vw;
+  width: 100%;
   height: 80px;
   position: fixed;
-  bottom:52px;
-  left:16px;
+  bottom:0px;
+  left:0px;
+  z-index: 9999;
+   box-shadow: 0 -1px 6px rgba(0,0,0,.1);
 }
 
 .navBox .navEach {

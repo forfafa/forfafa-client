@@ -1,248 +1,166 @@
 <template>
+  <HeaderComponent />
   <div class="map_wrapwui">
-    <input type="hidden" name="code" :value="code" />
-    <input type="hidden" name="state" :value="state" />
     <div class="areaWrap">
-      <form @submit.prevent="handleLogin">
-        <MapHeaderComponent />
-        <div class="map_box2ck" id="mapArea">
-          <div class="thum_boxdzu">
-            <img src="@/assets/img/category_1.png" alt="img">
-          </div>
-          <div class="cat_box40c flexType3">
-            <a href="#" class="menu">홈</a>
-            <a href="#" class="menu">블로그 리뷰</a>
-            <a href="#" class="menu">리뷰</a>
-          </div>
-          <div class="infoBox infoBox1 flexType4">
-            <div class="left ">
-              <img src="@/assets/img/category_1.png" alt="">
-            </div>
-            <div class="right flexCol">
-              <div class="line line1 flexType2">
-                <i class="fa-solid fa-star mr10"></i>
-                <p class="rate">4.8 (3개의 리뷰)</p>
+      <!-- 대표 이미지 -->
+      <div class="thum_boxdzu">
+        <img  v-if="mainInfo.mainImg" :src="require(`@/assets/img/store/${mainInfo.mainImg}`)"  :alt="mainInfo.corpNm" width="100%" height="200" />
+      </div>
 
-              </div>
-              <div class="line line2">
-                <p class="locaName">일산 키즈카페</p>
-              </div>
-              <div class="line line3 flexType4">
-                <i class="fa-solid fa-location-dot"></i>
-                <p class="add">경기 고양시 경기 고양시 경기 고양시 경기 고양시 경기 고양시 경기 고양시 </p>
-
-              </div>
-              <div class="line line4 flexType2">
-                <i class="fa-solid fa-phone-volume"></i>
-                <a href="#" class="ctc" @click="callPhone(val)">{{'050-1234-1234'}}</a>
-
-              </div>
-            </div>
-
-          </div>
-          <div class="infoBox infoBox2 flexType3">
-            <div class="left flexType2">
-              <p class="title">운영시간</p>
-              <a href="">매일 16:00 - 03:50</a>
-            </div>
-            <div class="right">
-              <i class="fa-solid fa-angle-down"></i>
-
-            </div>
-
-          </div>
-          <div class="infoBox infoBox3">
-            <div class="upside flexType2">
-              <i class="fa-solid fa-volume-low"></i>
-              <p class="tip">파파 꿀팁</p>
-            </div>
-            <p class="intro">자연 속에서 가족과 함께 캠핑을 즐기는 소모임
-              입니다. 텐트 설치부터 캠프파이어까지 다양한 야외활동을
-              통해 소중한 추억을 만들어보세요.</p>
-
-          </div>
-          <div class="infoBox infoBox4 flexType2">
-            <swiper :slides-per-view="1" navigation pagination>
-            <swiper-slide v-for="(facility, index) in facilities" :key="index">
-
-              <div class="facility">
-                <div class="faBack">
-                  <i class="fa-solid fa-circle-check checkIcon1"></i>
-                  <div class="flexCol2">
-                    <i :class="facility.icon"></i>
-                    <p class="text">{{ facility.text }}</p>
-                  </div>
-                </div>
-                <div class="faOn">
-                  <i class="fa-solid fa-circle-check checkIcon2"></i>
-                  <div class="flexCol2">
-                    <i :class="facility.icon"></i>
-                    <p class="text">{{ facility.text }}</p>
-                  </div>
-                </div>
-              </div>
-<!--            <div class="facility">-->
-<!--              <div class="faBack">-->
-<!--                <i class="fa-solid fa-circle-check checkIcon1"></i>-->
-<!--                <div class="flexCol2">-->
-<!--                  <i class="fa-solid fa-car"></i>-->
-<!--                  <p class="text">주차</p>-->
-<!--                </div>-->
-<!--              </div>-->
-<!--              <div class="faOn">-->
-<!--                <i class="fa-solid fa-circle-check checkIcon2"></i>-->
-<!--                <div class="flexCol2">-->
-<!--                  <i class="fa-solid fa-car"></i>-->
-<!--                  <p class="text">주차</p>-->
-<!--                </div>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--            <div class="facility">-->
-<!--              <div class="faBack">-->
-<!--                <i class="fa-solid fa-circle-check checkIcon1"></i>-->
-<!--                <div class="flexCol2">-->
-<!--                  <i class="fa-solid fa-chair"></i>-->
-<!--                  <p class="text">아기의자</p>-->
-<!--                </div>-->
-<!--              </div>-->
-<!--              <div class="faOn">-->
-<!--                <i class="fa-solid fa-circle-check checkIcon2"></i>-->
-<!--                <div class="flexCol2">-->
-<!--                  <i class="fa-solid fa-chair"></i>-->
-<!--                  <p class="text">아기의자</p>-->
-<!--                </div>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--            <div class="facility">-->
-<!--              <div class="faBack">-->
-<!--                <i class="fa-solid fa-circle-check checkIcon1"></i>-->
-<!--                <div class="flexCol2">-->
-<!--                  <i class="fa-solid fa-blender-phone"></i>-->
-<!--                  <p class="text">수유실</p>-->
-<!--                </div>-->
-<!--              </div>-->
-<!--              <div class="faOn">-->
-<!--                <i class="fa-solid fa-circle-check checkIcon2"></i>-->
-<!--                <div class="flexCol2">-->
-<!--                  <i class="fa-solid fa-blender-phone"></i>-->
-<!--                  <p class="text">수유실</p>-->
-<!--                </div>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--            <div class="facility">-->
-<!--              <div class="faBack">-->
-<!--                <i class="fa-solid fa-circle-check checkIcon1"></i>-->
-<!--                <div class="flexCol2">-->
-<!--                  <i class="fa-solid fa-baby"></i>-->
-<!--                  <p class="text">기저귀</p>-->
-<!--                </div>-->
-<!--              </div>-->
-<!--              <div class="faOn">-->
-<!--                <i class="fa-solid fa-circle-check checkIcon2"></i>-->
-<!--                <div class="flexCol2">-->
-<!--                  <i class="fa-solid fa-baby"></i>-->
-<!--                  <p class="text">기저귀</p>-->
-<!--                </div>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--            <div class="facility">-->
-<!--              <div class="faBack">-->
-<!--                <i class="fa-solid fa-circle-check checkIcon1"></i>-->
-<!--                <div class="flexCol2">-->
-<!--                  <i class="fa-solid fa-otter"></i>-->
-<!--                  <p class="text">놀이시설</p>-->
-<!--                </div>-->
-<!--              </div>-->
-<!--              <div class="faOn">-->
-<!--                <i class="fa-solid fa-circle-check checkIcon2"></i>-->
-<!--                <div class="flexCol2">-->
-<!--                  <i class="fa-solid fa-otter"></i>-->
-<!--                  <p class="text">놀이시설</p>-->
-<!--                </div>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--            <div class="facility">-->
-<!--              <i class="fa-solid fa-circle-check checkIcon"></i>-->
-<!--              <div class="flexCol2">-->
-<!--                <i class="fa-solid fa-car"></i>-->
-<!--                <p class="text">주차</p>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--            <div class="facility">-->
-<!--              <i class="fa-solid fa-circle-check checkIcon"></i>-->
-<!--              <div class="flexCol2">-->
-<!--                <i class="fa-solid fa-car"></i>-->
-<!--                <p class="text">주차</p>-->
-<!--              </div>-->
-<!--            </div>-->
-
-            </swiper-slide>
-            </swiper>
-          </div>
+      <div class="cat_box40c flexType3">
+        <a href="#" class="menu">홈</a>
+        <a href="#" class="menu">블로그 리뷰</a>
+        <a href="#" class="menu">리뷰</a>
+      </div>
+      <div class="infoBox infoBox1 flexType4">
+        <div class="left">
+          <img src="@/assets/img/category_1.png" alt="">
         </div>
 
-        <NavComponent />
-      </form>
+        <!-- 기본 정보 start-->
+        <div class="right flexCol">
+          <div class="line line1 flexType2">
+            <i class="fa-solid fa-star mr10"></i>
+            <p class="rate">{{mainInfo.rating}} ({{ mainInfo.reviewCount }}개의 리뷰)</p>
+          </div>
+          <div class="line line2">
+            <p class="locaName">{{ mainInfo.corpNm }}</p>
+          </div>
+          <div class="line line3 flexType4">
+            <i class="fa-solid fa-location-dot"></i>
+            <p class="add">{{ mainInfo.addr }}</p>
+          </div>
+          <div class="line line4 flexType2">
+            <i class="fa-solid fa-phone-volume"></i>
+            <a :href="`tel:${mainInfo.tel}`">{{ mainInfo.tel }}</a>
+          </div>
+        </div>
+        <!-- 기본 정보 end -->
+      </div>
+      <div class="infoBox infoBox2 flexType3">
+        <div class="left flexType2">
+          <p class="title">운영시간</p>
+          <a href="">매일 16:00 - 03:50</a>
+        </div>
+        <div class="right">
+          <i class="fa-solid fa-angle-down"></i>
+        </div>
+      </div>
+      <div class="infoBox infoBox3">
+        <div class="upside flexType2">
+          <i class="fa-solid fa-volume-low"></i>
+          <p class="tip">파파 꿀팁</p>
+        </div>
+        <p class="intro">{{mainInfo.shortDesc}}</p>
+      </div>
+      
+      <div class="infoBox infoBox4">
+        <swiper :slides-per-view="4" navigation pagination>
+          <swiper-slide v-for="f in mappedFacilities" :key="f.facilityId">
+            <div class="facility">
+              <div  :class="f.facilityYn === 'Y' ? 'faOn' : 'faBack'">
+                <i class="fa-solid fa-circle-check checkIcon1"></i>
+                <div class="flexCol2">
+                  <i :class="f.icon"></i>
+                  <p class="text">{{ f.facilityNm }}</p>
+                </div>
+              </div>
+            </div>
+          </swiper-slide>
+        </swiper>
+      </div>
     </div>
   </div>
+   <NavComponent />
 </template>
 
 
-<script>
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+import axios from 'axios';
+import HeaderComponent from '@/components/HeaderComponent.vue';
+import NavComponent from '@/components/NavComponent.vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import MapHeaderComponent from '@/components/MapHeaderComponent.vue'
-import NavComponent from '@/components/NavComponent.vue'
 
-export default {
-  components: {
-    Swiper,
-    SwiperSlide,
-    MapHeaderComponent,
-    NavComponent },
-  data() {
-    return {
-      code: '',
-      state: '',
-      password: '',
-      error: '',
-      showModal: false,
-      kids: [
-        {}
-      ],
-      facilities: [
-        { icon: 'fa-solid fa-car', text: '주차' },
-        { icon: 'fa-solid fa-wifi', text: '와이파이' },
-        { icon: 'fa-solid fa-baby', text: '유아용품' }
-        // 필요에 따라 추가
-      ]
-    }
-  },
-  props: {
-    val: {
-      type: String,
-      required: true
-    }
-  },
-  created() {
-    this.code = this.$route.query.code;
-    this.state = this.$route.query.state;
+const route = useRoute();
+const corpInfo = ref({});
+const loading = ref(true);
+const error = ref(null);
 
-    // 여기서 받은 code로 서버에 토큰 요청 등 추가 작업 가능
-    if (this.code) {
-      // 예: API 호출하여 토큰 교환 등 처리
-      console.log('인증 코드:', this.code);
-    }
-  },
-  methods: {
-    callPhone(number) {
-      window.location.href = "tel:" + number;
-    },
-  },
-}
+/* 3. 시설별 아이콘 매핑(필요 시 수정) */
+
+
+const iconMap = {
+  'fac01': 'fa-solid fa-car',
+  'fac02': 'fa-solid fa-wifi',
+  'fac03': 'fa-solid fa-baby',
+  // 추가 시설이 있으면 여기에 넣기
+};
+
+const mainInfo = ref([]);
+const reviews  = ref([]);
+
+/* 4. 시설 정보 로드 함수 */
+const facilities = ref([]);
+const mappedFacilities = ref([]);
+
+
+const loadCorpInfo = async (fcode) => {
+  console.log("fcode :=" + fcode);
+  try {
+    const base = process.env.VUE_APP_API_BASE_URL || 'http://localhost:8080';
+    const response = await axios.post(base + '/api/map/getCorpInfo', {
+      coid: fcode,
+      latitude: '',
+      longitude: '',
+      coordinate: '',
+    });
+    corpInfo.value = response.data.data || {};
+    
+    console.log("corpInfo :===" + JSON.stringify(corpInfo.value, null, 2));
+  
+
+    
+    mainInfo.value = corpInfo.value[0] || [];
+    reviews.value = corpInfo.value[0]?.reviews || [];
+    facilities.value = corpInfo.value[0]?.facility || [];
+    mappedFacilities.value = facilities.value.map(fac => {
+      return {
+        ...fac,
+        icon: iconMap[fac.facilityId] || 'fa-solid fa-question' // 매핑 없으면 기본 아이콘
+      };
+    });
+
+console.log("mappedFacilities :===", mappedFacilities.value);
+
+  } catch (e) {
+    console.error('지점 데이터 로딩 실패:', e);
+    error.value = '데이터를 불러오는 중 오류가 발생했습니다.';
+  } finally {
+    loading.value = false;
+  }
+};
+
+
+
+//const callPhone = (number) => {
+//  window.location.href = "tel:" + number;
+//};
+
+onMounted(() => {
+  const coId = route.query.coId;
+  if (coId) {
+    loadCorpInfo(coId);
+  }
+});
 </script>
+
+
+
 
 <style scoped>
 
@@ -460,7 +378,7 @@ export default {
 }
 
 .infoBox4 .facility .faOn {
-  display: none;
+  display: block;
   border:1px solid var(--color1);
   border-radius: 5px;
   position: absolute;
@@ -522,6 +440,11 @@ export default {
   z-index: 60;
 
 }
+
+
+/* style */
+.swiper { width: 100%; }
+.swiper-slide { flex: 1 0 25%; }
 
 
 </style>
